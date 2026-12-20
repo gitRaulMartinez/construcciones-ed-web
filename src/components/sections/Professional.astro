@@ -1,0 +1,202 @@
+---
+import Cota from '../ui/Cota.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import NorthSymbol from '../ui/NorthSymbol.astro';
+import SideCota from '../ui/SideCota.astro';
+import { site } from '../../data/site';
+
+const { professional, location } = site;
+---
+
+<section id="sobre-mi" class="section professional">
+  <SideCota side="right" segments={2} />
+  <div class="wrap professional-grid">
+    <!-- Bloque de marca armado como una lámina: margen, norte, cotas y rótulo.
+         A reemplazar por una foto de Esteban en obra. -->
+    <div class="professional-sheet">
+      <Cota class="sheet-cota-top" />
+      <Cota class="sheet-cota-side" vertical />
+      <div class="professional-mark">
+        <NorthSymbol class="mark-north" />
+        <span class="mark-logo">ED</span>
+        <div class="rotulo" aria-hidden="true">
+          <div class="rotulo-main"><small>{site.name.toUpperCase()}</small><strong>{site.tagline}</strong></div>
+          <div><small>ZONA</small><strong>{location.label}</strong></div>
+          <div><small>TÍTULO</small><strong>{professional.titleShort}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="professional-copy">
+      <Eyebrow text="DETRÁS DE CADA PROYECTO" />
+      <h2>Un profesional.<br /><em>Una mirada técnica.</em></h2>
+      <p>Mi nombre es <strong>{professional.fullName}</strong>, soy {professional.title}. Trabajo en dibujo técnico, relevamientos y documentación de obra, combinando la atención al detalle con la experiencia en campo.</p>
+      <div class="credentials">
+        <div><small>PROFESIONAL</small><strong>{professional.shortName}</strong><span>{professional.title}</span></div>
+        <div><small>MATRÍCULA</small><strong>{professional.license}</strong><span>{location.label}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .professional-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: 120px;
+    align-items: center;
+  }
+  .professional-copy > p:not(.eyebrow) {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    font-size: 1rem;
+    max-width: 490px;
+    margin: 27px 0;
+  }
+
+  /* Bloque de marca como lámina (a reemplazar por una foto de Esteban en obra) */
+  .professional-sheet {
+    --cota-gap: 26px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 10px;
+  }
+  .professional-sheet :global(.sheet-cota-top) {
+    grid-column: 2;
+    color: var(--color-label);
+  }
+  .professional-sheet :global(.sheet-cota-side) {
+    grid-row: 2;
+    color: var(--color-label);
+  }
+  .professional-mark {
+    grid-column: 2;
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 34px 34px 0;
+    background: var(--color-ink);
+    color: var(--color-white);
+    box-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-red);
+  }
+  /* Margen de la lámina */
+  .professional-mark::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+    pointer-events: none;
+  }
+  .professional-mark :global(.mark-north) {
+    --north-ink: var(--color-white);
+    --north-paper: var(--color-ink);
+    --north-accent: var(--color-red-on-dark);
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: clamp(64px, 7vw, 92px);
+  }
+  .mark-logo {
+    font-size: clamp(90px, 12vw, 160px);
+    font-weight: 700;
+    letter-spacing: -0.1em;
+    line-height: 1;
+  }
+  /* Rótulo, como el cuadro de datos de un plano */
+  .rotulo {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 0.7fr;
+    margin: 0 -22px 12px;
+    border-top: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+  }
+  .rotulo > div {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px 16px;
+    min-width: 0;
+  }
+  .rotulo > div + div {
+    border-left: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+  }
+  .rotulo small {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-red-on-dark);
+  }
+  .rotulo strong {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .credentials {
+    display: flex;
+    gap: clamp(16px, 4vw, 64px);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--color-line-soft);
+    padding-top: 26px;
+    margin-top: 40px;
+  }
+  .credentials div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .credentials small {
+    font-size: 0.8125rem;
+    letter-spacing: 1.5px;
+    color: var(--color-red);
+    font-weight: 700;
+  }
+  .credentials strong {
+    font-size: 1.125rem;
+  }
+  .credentials span {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .professional-grid {
+      gap: 45px;
+    }
+  }
+  @media (max-width: 650px) {
+    .professional-grid {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+    .professional-sheet {
+      order: 2;
+    }
+    .professional-mark {
+      min-height: 320px;
+      padding: 26px 26px 0;
+    }
+    .mark-logo {
+      font-size: 110px;
+    }
+    .rotulo {
+      grid-template-columns: 1fr 1fr;
+      margin-inline: -14px;
+    }
+    .rotulo-main {
+      grid-column: 1 / -1;
+    }
+    .rotulo > div:nth-child(2) {
+      border-left: 0;
+      border-top: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+    }
+    .rotulo > div:nth-child(3) {
+      border-top: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+    }
+    .credentials {
+      gap: 32px;
+    }
+  }
+</style>

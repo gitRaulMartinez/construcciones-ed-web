@@ -1,0 +1,95 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site, waLink } from '../../data/site';
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#trabajo', label: 'Nuestro trabajo' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+];
+---
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="brand" aria-label={`${site.name}, ir al inicio`}>
+      <img src="/logo.svg" alt="" width="56" height="56" />
+      <span><strong>Construcciones <b>ED</b></strong><small>{site.tagline.toUpperCase()}</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <a class="header-cta" href={waLink()} target="_blank" rel="noopener noreferrer">Hablemos <Icon name="arrow-up-right" /></a>
+  </div>
+</header>
+
+<style>
+  .header {
+    height: 94px;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-line-faint);
+  }
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  nav {
+    display: flex;
+    gap: 42px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  nav a:hover {
+    color: var(--color-red);
+  }
+  .header-cta {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    border: 1px solid var(--color-ink);
+    padding: 16px 22px;
+    min-width: 137px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .header-cta:hover {
+    background: var(--color-ink);
+    color: white;
+  }
+
+  @media (max-width: 1050px) {
+    nav {
+      gap: 18px;
+    }
+    .header-cta {
+      display: none;
+    }
+  }
+  @media (max-width: 650px) {
+    .header {
+      height: auto;
+      min-height: 80px;
+    }
+    .header-inner {
+      flex-wrap: wrap;
+      padding: 12px 0;
+      gap: 10px;
+    }
+    nav {
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--color-line-faint);
+      padding-top: 12px;
+      font-size: 0.8125rem;
+      gap: 8px;
+    }
+    nav a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+  }
+</style>

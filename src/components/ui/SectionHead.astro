@@ -1,0 +1,22 @@
+---
+// Encabezado de sección: etiqueta + título (slot), una bajada opcional debajo (slot "lead")
+// y un texto opcional a la derecha (slot "aside").
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow: string;
+}
+
+const { eyebrow } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+const hasLead = Astro.slots.has('lead');
+---
+
+<div class="section-head">
+  <div>
+    <Eyebrow text={eyebrow} />
+    <h2><slot /></h2>
+    {hasLead && <p class="section-lead"><slot name="lead" /></p>}
+  </div>
+  {hasAside && <p><slot name="aside" /></p>}
+</div>

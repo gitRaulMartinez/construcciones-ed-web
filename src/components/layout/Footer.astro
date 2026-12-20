@@ -1,0 +1,85 @@
+---
+import Icon from '../ui/Icon.astro';
+import { mailLink, site } from '../../data/site';
+---
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="brand" href="#inicio">
+      <img src="/logo-footer.svg" alt="" width="48" height="48" />
+      <span><strong>Construcciones <b>ED</b></strong><small>{site.tagline.toUpperCase()}</small></span>
+    </a>
+    <div class="footer-contact">
+      <p>{site.location.area} · <a href={site.phone.href}>{site.phone.label}</a></p>
+      <p class="footer-emails">{site.emails.map((email) => <a href={mailLink(email)}>{email}</a>)}</p>
+    </div>
+    <a class="back-top" href="#inicio">VOLVER ARRIBA <Icon name="arrow-up" /></a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 34px 0;
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+  .footer-inner p {
+    font-size: 0.9375rem;
+  }
+  .footer-contact p {
+    margin: 0;
+  }
+  .footer-contact {
+    display: grid;
+    gap: 6px;
+  }
+  .footer-emails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .footer-emails a {
+    overflow-wrap: anywhere;
+  }
+  .footer-inner a:not(.brand):hover {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer-inner p,
+  .brand small {
+    color: var(--color-on-dark-muted);
+  }
+  .brand b {
+    color: var(--color-red-on-dark);
+  }
+  a:focus-visible {
+    outline-color: var(--color-white);
+  }
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 650px) {
+    .footer-inner {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+      padding-bottom: 50px;
+    }
+    .footer-inner p {
+      margin: 0;
+    }
+  }
+</style>

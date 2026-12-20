@@ -1,0 +1,149 @@
+---
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import SideCota from '../ui/SideCota.astro';
+import { mailLink, site } from '../../data/site';
+import { contactDrawing } from '../../data/plans';
+---
+
+<section id="contacto" class="contact">
+  <!-- Planta de un proyecto real, en blanco muy suave, como fondo -->
+  <div class="contact-plan" aria-hidden="true" style={`--plan-url: url("${contactDrawing}")`}></div>
+  <SideCota class="contact-cota" side="left" segments={2} />
+  <div class="wrap contact-inner">
+    <div>
+      <Eyebrow text="HABLEMOS DE TU PROYECTO" />
+      <h2>Tu próximo proyecto<br />empieza <em>acá.</em></h2>
+      <p>Planificá tu construcción con criterio técnico y responsabilidad. Contame qué necesitás y conversemos sobre cómo llevarlo adelante.</p>
+    </div>
+    <div class="contact-actions">
+      <Button variant="white">Solicitar presupuesto</Button>
+      <a class="contact-phone" href={site.phone.href}><small>O llamá al</small>{site.phone.label}</a>
+      <div class="contact-emails">
+        <small>O escribí a</small>
+        {site.emails.map((email) => <a href={mailLink(email)}>{email}</a>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-red);
+    color: var(--color-white);
+    padding: 105px 0;
+  }
+  .contact :global(.contact-cota) {
+    --side-cota-inset: 105px;
+    color: var(--color-on-red-label);
+  }
+  .contact-plan {
+    position: absolute;
+    z-index: -1;
+    top: -6%;
+    bottom: -6%;
+    right: -4%;
+    width: min(62%, 860px);
+    background: var(--color-white);
+    opacity: 0.12;
+    -webkit-mask: var(--plan-url) right center / contain no-repeat;
+    mask: var(--plan-url) right center / contain no-repeat;
+    pointer-events: none;
+  }
+  .contact-inner {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  .contact :global(.eyebrow) {
+    color: var(--color-on-red-label);
+  }
+  .contact :global(.eyebrow span) {
+    background: var(--color-white);
+  }
+  .contact h2 em {
+    color: var(--color-white);
+  }
+  .contact-inner > div > p:not(.eyebrow) {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-on-red-muted);
+    margin: 25px 0 0;
+  }
+  .contact :global(a:focus-visible) {
+    outline-color: var(--color-white);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    flex-shrink: 0;
+  }
+  .contact-phone {
+    display: grid;
+    gap: 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .contact-phone small {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-on-red-muted);
+  }
+  .contact-emails {
+    display: grid;
+    gap: 4px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .contact-emails small {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-on-red-muted);
+  }
+  .contact-emails a {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-white) 45%, transparent);
+    text-underline-offset: 4px;
+  }
+  .contact-emails a:hover {
+    text-decoration-color: var(--color-white);
+  }
+  .contact-phone:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 650px) {
+    .contact-plan {
+      width: 120%;
+      top: auto;
+      height: 55%;
+      opacity: 0.09;
+    }
+    .contact {
+      padding: 75px 0;
+    }
+    .contact-inner {
+      display: block;
+    }
+    .contact-actions {
+      margin-top: 30px;
+    }
+    .contact-emails {
+      gap: 0;
+    }
+    .contact-emails a {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+    }
+  }
+</style>

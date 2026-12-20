@@ -1,0 +1,11 @@
+---
+// Etiqueta corta sobre los títulos, con la línea roja.
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<p class:list={['eyebrow', className]}><span></span> {text}</p>

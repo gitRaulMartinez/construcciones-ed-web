@@ -1,0 +1,26 @@
+.agents/skills/
+node_modules/
+dist/
+.astro/
+.playwright-cli/
+
+# Documentos privados y material de referencia (CV, credencial, certificados, flyers)
+archives/
+
+# Herramientas y notas locales de desarrollo
+zellij-dev
+.zellij/
+PLAN-MEJORAS.md
+
+# Agentes de Claude: symlinks a ~/.claude/agents (globales)
+.claude/agents/
+
+# Entorno y sistema
+.env
+.env.*
+.DS_Store
+*.log
+planos-example
+
+# Ajustes locales de Claude Code (pueden tener rutas o permisos de esta máquina)
+.claude/settings.local.json

@@ -1,0 +1,16 @@
+{
+  "name": "construcciones-ed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "astro": "^7.5.2",
+    "motion": "^15.0.3"
+  }
+}

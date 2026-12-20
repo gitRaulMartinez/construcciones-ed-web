@@ -1,0 +1,58 @@
+---
+// Botón flotante de WhatsApp. Aparece cuando los botones de la portada salen de la pantalla.
+import Icon from '../ui/Icon.astro';
+import { waLink } from '../../data/site';
+---
+
+<a class="whatsapp" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp (abre una pestaña nueva)">
+  <Icon name="whatsapp" />
+</a>
+
+<script>
+  const fab = document.querySelector<HTMLElement>('.whatsapp');
+  const heroActions = document.querySelector<HTMLElement>('.hero-actions');
+  if (fab && heroActions && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      fab.classList.toggle('is-hidden', entry.isIntersecting || entry.boundingClientRect.top > 0);
+    }).observe(heroActions);
+  }
+</script>
+
+<style>
+  .whatsapp {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 10;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-whatsapp);
+    color: var(--color-white);
+    box-shadow: 0 4px 16px #0003;
+    transition: background-color 0.18s ease, opacity 0.25s ease, translate 0.25s ease;
+  }
+  .whatsapp:is(:hover, :active) {
+    background-color: var(--color-whatsapp-dark);
+  }
+  .whatsapp.is-hidden {
+    opacity: 0;
+    translate: 0 12px;
+    pointer-events: none;
+  }
+  .whatsapp :global(.icon) {
+    width: 29px;
+    height: 29px;
+  }
+
+  @media (max-width: 650px) {
+    .whatsapp {
+      right: 17px;
+      bottom: 17px;
+      width: 54px;
+      height: 54px;
+    }
+  }
+</style>

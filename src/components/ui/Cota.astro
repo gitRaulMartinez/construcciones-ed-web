@@ -1,0 +1,97 @@
+---
+// Cota de plano (decorativa): línea de medida con marcas a 45° en cada extremo
+// y en cada división, y líneas de extensión cortas. Toma el color del texto.
+// `segments` divide la cota en tramos iguales (por ejemplo, uno por columna).
+// `label` va en el centro de cada tramo, sobre la línea.
+interface Props {
+  segments?: number;
+  labels?: string[];
+  vertical?: boolean;
+  class?: string;
+}
+
+const { segments = 1, labels = [], vertical = false, class: className } = Astro.props;
+---
+
+<div class:list={['cota', vertical && 'is-vertical', className]} aria-hidden="true" style={`--segments: ${segments}`}>
+  {Array.from({ length: segments }, (_, i) => (
+    <span class="cota-seg">{labels[i] && <b>{labels[i]}</b>}</span>
+  ))}
+</div>
+
+<style>
+  .cota {
+    --tick: 11px;
+    --ext: 9px;
+    display: grid;
+    grid-template-columns: repeat(var(--segments), minmax(0, 1fr));
+    height: calc(var(--ext) * 2 + 1px);
+    pointer-events: none;
+  }
+  .cota-seg {
+    position: relative;
+    display: grid;
+    place-items: center;
+    /* Línea de medida */
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+  /* Marca a 45° y línea de extensión en el inicio de cada tramo (y al final del último) */
+  .cota-seg::before,
+  .cota-seg:last-child::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--tick);
+    background:
+      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+      linear-gradient(135deg, transparent calc(50% - 0.9px), currentColor calc(50% - 0.9px), currentColor calc(50% + 0.9px), transparent calc(50% + 0.9px)) center / var(--tick) var(--tick) no-repeat;
+  }
+  .cota-seg::before {
+    left: calc(var(--tick) / -2);
+  }
+  .cota-seg:last-child::after {
+    right: calc(var(--tick) / -2);
+  }
+  .cota-seg b {
+    padding: 0 8px;
+    transform: translateY(-9px);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Vertical: la misma cota girada */
+  .cota.is-vertical {
+    grid-template-columns: none;
+    grid-template-rows: repeat(var(--segments), minmax(0, 1fr));
+    width: calc(var(--ext) * 2 + 1px);
+    height: auto;
+  }
+  .is-vertical .cota-seg {
+    background-size: 1px 100%;
+  }
+  .is-vertical .cota-seg::before,
+  .is-vertical .cota-seg:last-child::after {
+    top: auto;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: var(--tick);
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+      linear-gradient(135deg, transparent calc(50% - 0.9px), currentColor calc(50% - 0.9px), currentColor calc(50% + 0.9px), transparent calc(50% + 0.9px)) center / var(--tick) var(--tick) no-repeat;
+  }
+  .is-vertical .cota-seg::before {
+    top: calc(var(--tick) / -2);
+  }
+  .is-vertical .cota-seg:last-child::after {
+    bottom: calc(var(--tick) / -2);
+  }
+  .is-vertical .cota-seg b {
+    transform: rotate(-90deg) translateY(-9px);
+  }
+</style>

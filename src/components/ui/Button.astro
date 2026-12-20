@@ -1,0 +1,22 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { waLink } from '../../data/site';
+
+interface Props {
+  /** Destino. Si se omite, abre WhatsApp con el mensaje por defecto. */
+  href?: string;
+  variant?: 'red' | 'white';
+  icon?: IconName;
+  class?: string;
+}
+
+const { href = waLink(), variant = 'red', icon = 'arrow-up-right', class: className } = Astro.props;
+const external = href.startsWith('http');
+---
+
+<a
+  class:list={['button', `button-${variant}`, className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+><slot /> <Icon name={icon} /></a>

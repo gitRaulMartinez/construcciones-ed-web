@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFab from '../components/layout/WhatsAppFab.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+
+// Datos estructurados para Google (negocio local).
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: site.name,
+  description,
+  telephone: site.phone.international,
+  email: site.emails[0],
+  ...(Astro.site && { url: Astro.site.href }),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.location.city,
+    addressRegion: site.location.region,
+    addressCountry: site.location.country,
+  },
+  areaServed: [site.location.city, site.location.region],
+  founder: {
+    '@type': 'Person',
+    name: site.professional.fullName,
+    jobTitle: site.professional.title,
+  },
+  knowsAbout: services.map((service) => service.title),
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFab />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

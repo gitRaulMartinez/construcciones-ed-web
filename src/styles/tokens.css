@@ -1,0 +1,51 @@
+/*
+ * Variables de diseño. Los colores y medidas se cambian acá.
+ * Breakpoints usados en los componentes (las media queries no aceptan variables):
+ *   1050px  header compacto
+ *    900px  tablet
+ *    760px  portada en una columna
+ *    650px  celular
+ */
+:root {
+  /* Marca */
+  --color-ink: #1f2022;
+  --color-red: #b31922;
+  --color-red-dark: #8d1118;
+  --color-white: #fff;
+
+  /* Texto */
+  --color-text-muted: #4a4b4e;
+  --color-label: #5c5d60;
+
+  /* Superficies */
+  --color-surface: #f7f7f5;
+  --color-surface-alt: #f2f2ef;
+
+  /* Líneas */
+  --color-line: #d9d9d7;
+  --color-line-strong: #cfcfcb;
+  --color-line-soft: #dededb;
+  --color-line-faint: #eeeeec;
+  --color-plan-border: #a9abad;
+
+  /* Sobre rojo y sobre oscuro */
+  --color-on-red-label: #f1cccc;
+  --color-on-red-muted: #f2d7d8;
+  --color-white-hover: #f2e8e8;
+  --color-on-dark-muted: #d1d2d3;
+  --color-red-on-dark: #f17a81;
+
+  /* WhatsApp */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #148a45;
+
+  /* Tipografía */
+  --font-sans: 'Montserrat Variable', Montserrat, Arial, sans-serif;
+
+  /* Láminas */
+  --plan-shadow-offset: clamp(6px, 0.65vw, 9px);
+  --plan-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-ink);
+
+  /* Animación */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

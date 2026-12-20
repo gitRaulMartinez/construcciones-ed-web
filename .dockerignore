@@ -1,0 +1,10 @@
+# Lista blanca: a la imagen solo entra lo necesario para compilar el sitio.
+# Así nunca entran archives/ (documentos personales), planos-example/ (PDF y DWG
+# originales), .env, notas locales ni configuraciones de herramientas.
+*
+!package.json
+!package-lock.json
+!astro.config.mjs
+!nginx.conf
+!public/
+!src/

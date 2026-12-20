@@ -1,0 +1,42 @@
+---
+// Fondo decorativo: una planta real en tinta muy suave a la izquierda de la sección,
+// que se desvanece hacia la derecha (en celular, hacia abajo). La sección necesita
+// position: relative, isolation: isolate y overflow: hidden.
+interface Props {
+  /** URL del SVG (se usa como máscara: solo importa la forma, no el color). */
+  src: string;
+}
+const { src } = Astro.props;
+---
+
+<div class="plan-backdrop" aria-hidden="true" style={`--plan-url: url("${src}")`}></div>
+
+<style>
+  .plan-backdrop {
+    position: absolute;
+    z-index: -1;
+    inset: -8% auto -8% -6%;
+    width: min(58%, 820px);
+    -webkit-mask-image: linear-gradient(90deg, black 35%, transparent 95%);
+    mask-image: linear-gradient(90deg, black 35%, transparent 95%);
+    pointer-events: none;
+  }
+  .plan-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    opacity: 0.09;
+    -webkit-mask: var(--plan-url) left 40px top 50% / auto 105% no-repeat;
+    mask: var(--plan-url) left 40px top 50% / auto 105% no-repeat;
+  }
+  @media (max-width: 760px) {
+    .plan-backdrop {
+      inset: 0 -10% auto -10%;
+      width: auto;
+      height: 62%;
+      -webkit-mask-image: linear-gradient(180deg, black 40%, transparent 100%);
+      mask-image: linear-gradient(180deg, black 40%, transparent 100%);
+    }
+  }
+</style>

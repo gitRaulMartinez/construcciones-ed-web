@@ -1,0 +1,266 @@
+/* Estilos globales: reset, tipografía y piezas que se repiten en varias secciones. */
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-white);
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+/* Contenedor */
+.wrap {
+  width: min(1320px, calc(100% - 112px));
+  margin: auto;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 50;
+  background: white;
+  padding: 12px;
+}
+.skip:focus {
+  top: 10px;
+}
+
+/* Marca (header y footer) */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.brand img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand strong {
+  font-size: 18px;
+  letter-spacing: -0.9px;
+  display: block;
+}
+.brand b {
+  color: var(--color-red);
+}
+.brand small {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+/* Títulos */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--color-text-muted);
+  margin: 0 0 28px;
+}
+.eyebrow span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--color-red);
+}
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+h1 em,
+h2 em {
+  font-style: normal;
+  color: var(--color-red);
+}
+.red {
+  color: var(--color-red);
+}
+
+/* Íconos */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+/* Botones y enlaces */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease, box-shadow 0.2s ease;
+}
+.button:is(:hover, :focus-visible) {
+  box-shadow: 0 4px 0 var(--color-ink);
+}
+.button:active {
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+.button-red {
+  color: var(--color-white);
+  background: var(--color-red);
+}
+.button-red:is(:hover, :active) {
+  background: var(--color-red-dark);
+}
+.button-white {
+  background: var(--color-white);
+  color: var(--color-ink);
+  flex-shrink: 0;
+}
+.button-white:is(:hover, :active) {
+  background: var(--color-white-hover);
+}
+.button .icon,
+.text-link .icon {
+  font-size: 16px;
+}
+.text-link {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+}
+.text-link:hover {
+  color: var(--color-red);
+}
+
+/* Secciones */
+.section {
+  position: relative;
+  --section-pad: 130px;
+  padding: var(--section-pad) 0;
+}
+.section h2,
+.contact h2 {
+  font-size: clamp(38px, 4.3vw, 62px);
+}
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 65px;
+}
+.section-head > p {
+  max-width: 360px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  font-size: 1rem;
+  margin: 0 0 5px;
+}
+.section-lead {
+  margin: 18px 0 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.section-head > p strong {
+  display: block;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: min(100% - 48px, 1320px);
+  }
+  .section {
+    --section-pad: 90px;
+  }
+}
+@media (max-width: 650px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .brand img {
+    width: 46px;
+    height: 46px;
+  }
+  .brand strong {
+    font-size: 16px;
+  }
+  .section {
+    --section-pad: 75px;
+  }
+  .section-head {
+    display: block;
+    margin-bottom: 35px;
+  }
+  .section-head > p {
+    margin-top: 24px;
+  }
+}
+
+/* Dibujos de plano por capas (SVG de tools/plano-a-svg.py sin --simple, en línea).
+   Las capas toman los colores de la marca; el rojo marca lo que se construye. */
+.plan-drawing path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan-drawing .l-structure path {
+  stroke-width: 1.15;
+}
+.plan-drawing :is(.l-detail, .l-texture, .l-accent) path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.7px;
+}
+.plan-drawing .l-texture path {
+  stroke: var(--color-label);
+  stroke-width: 0.5px;
+}
+.plan-drawing .l-accent path {
+  stroke: var(--color-red);
+  stroke-width: 0.9px;
+}
+.plan-drawing .l-fill path {
+  fill: var(--color-ink);
+  stroke: none;
+}
+.plan-drawing .l-fill-soft path {
+  fill: var(--color-label);
+  stroke: none;
+}
+.plan-drawing .l-accent-fill path {
+  fill: var(--color-red);
+  stroke: none;
+}

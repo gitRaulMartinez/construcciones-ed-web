@@ -1,0 +1,38 @@
+---
+// Cota vertical en el margen de una sección (decorativa), como las cadenas de
+// medidas al costado de un plano. Va dentro de una sección con position: relative;
+// ocupa el alto del contenido (sin el padding) y se oculta en tablet y celular.
+import Cota from './Cota.astro';
+
+interface Props {
+  side?: 'left' | 'right';
+  segments?: number;
+  class?: string;
+}
+
+const { side = 'left', segments = 3, class: className } = Astro.props;
+---
+
+<Cota class:list={['side-cota', `side-cota-${side}`, className]} vertical segments={segments} />
+
+<style>
+  .side-cota {
+    /* Centro del margen que deja .wrap a cada lado */
+    --gutter: calc((100% - min(1320px, 100% - 112px)) / 2);
+    position: absolute;
+    top: var(--side-cota-inset, var(--section-pad, 130px));
+    bottom: var(--side-cota-inset, var(--section-pad, 130px));
+    color: var(--color-plan-border);
+  }
+  .side-cota-left {
+    left: calc(var(--gutter) / 2 - 10px);
+  }
+  .side-cota-right {
+    right: calc(var(--gutter) / 2 - 10px);
+  }
+  @media (max-width: 900px) {
+    .side-cota {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// Rosa de los vientos de plano (decorativa). Colores por variables, para usarla
+// sobre fondo claro u oscuro: --north-ink (líneas), --north-paper (relleno vacío),
+// --north-accent (punta norte).
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class:list={['north', className]} viewBox="0 0 120 132" aria-hidden="true">
+  <g transform="translate(60 72)">
+    <circle class="ring" r="44" />
+    <circle class="ring-thin" r="38" />
+    <circle class="ring-thin" r="14" />
+    <!-- Marcas de grados cada 30° -->
+    <path class="ticks" d="M0-44V-38M22-38.1 19-32.9M38.1-22 32.9-19M44 0H38M38.1 22 32.9 19M22 38.1 19 32.9M0 44V38M-22 38.1-19 32.9M-38.1 22-32.9 19M-44 0H-38M-38.1-22-32.9-19M-22-38.1-19-32.9" />
+    <!-- Rosa: puntas diagonales cortas -->
+    <path class="half-ink" d="M0 0 17-17 5-5Z M0 0 17 17 5 5Z M0 0-17 17-5 5Z M0 0-17-17-5-5Z" />
+    <path class="outline" d="M0 0 17-17 5-5 0 0 5 5 17 17 0 0-5 5-17 17 0 0-5-5-17-17Z" />
+    <!-- Puntas cardinales: mitad llena, mitad vacía -->
+    <path class="half-red" d="M0-50 7-7 0 0Z" />
+    <path class="outline" d="M0-50-7-7 0 0Z" />
+    <path class="half-ink" d="M0 50-7 7 0 0Z M50 0 7 7 0 0Z M-50 0-7-7 0 0Z" />
+    <path class="outline" d="M0 50 7 7 0 0Z M50 0 7-7 0 0Z M-50 0-7 7 0 0Z" />
+    <circle class="hub" r="2.5" />
+  </g>
+  <text x="60" y="13">N</text>
+</svg>
+
+<style>
+  .north {
+    --_ink: var(--north-ink, var(--color-ink));
+    --_paper: var(--north-paper, var(--color-surface));
+    --_accent: var(--north-accent, var(--color-red));
+    display: block;
+    fill: none;
+    stroke: var(--_ink);
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .ring {
+    stroke-width: 1.6;
+  }
+  :is(.ring-thin, .ticks, .outline) {
+    stroke-width: 1;
+  }
+  .half-ink {
+    fill: var(--_ink);
+    stroke-width: 1;
+  }
+  .half-red {
+    fill: var(--_accent);
+    stroke: var(--_accent);
+    stroke-width: 1;
+  }
+  .outline {
+    fill: var(--_paper);
+  }
+  .hub {
+    fill: var(--_paper);
+    stroke-width: 1.2;
+  }
+  text {
+    fill: var(--_ink);
+    stroke: none;
+    font: 800 15px var(--font-sans);
+    text-anchor: middle;
+  }
+</style>

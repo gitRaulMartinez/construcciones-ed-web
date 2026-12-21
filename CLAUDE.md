@@ -6,11 +6,13 @@ Landing page en Astro 7 (estática) para Construcciones ED, del Maestro Mayor de
 
 - `npm run dev`: servidor de desarrollo en http://127.0.0.1:4321
 - `npm run build`: build de producción en `dist/`
-- Despliegue: Dokploy, Application con Build Type "Dockerfile" (Node compila, nginx sirve `dist/` en el puerto 80; `nginx.conf` con gzip y caché de `/_astro/`). `.dockerignore` es una lista blanca: si se agrega una carpeta necesaria para el build, sumarla ahí.
+- Despliegue: Netlify (`netlify.toml`), dominio `edplanos.com.ar` (definido en `site` de `astro.config.mjs`).
+- Alternativa: Dokploy, Application con Build Type "Dockerfile" (Node compila, nginx sirve `dist/` en el puerto 80; `nginx.conf` con gzip y caché de `/_astro/`). `.dockerignore` es una lista blanca: si se agrega una carpeta necesaria para el build, sumarla ahí.
 
 ## Estructura
 
 - `src/pages/index.astro`: solo arma las secciones.
+- `src/pages/sitemap.xml.ts` y `robots.txt.ts`: usan el dominio de `site`. Si se agrega una página, sumarla en `paths` del sitemap.
 - `src/layouts/BaseLayout.astro`: head, SEO, JSON-LD, Header, Footer, WhatsAppFab y CSS global.
 - `src/components/sections/`: Hero, Specialties (cinta que corre entre el header y la portada), Services, Work, Professional, Contact. Cada una con su `<style>` scoped y sus media queries.
 - `src/components/ui/`: Button, Eyebrow, SectionHead, ServiceVisual, Cota (línea de cota decorativa), SideCota (cota vertical en el margen de una sección), NorthSymbol (norte de plano), PlanBackdrop (planta suave de fondo), Icon (SVG).

@@ -15,6 +15,7 @@ interface Props {
 }
 
 const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 // Datos estructurados para Google (negocio local).
 const structuredData = {
@@ -49,8 +50,10 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

@@ -51,7 +51,7 @@ import { heroBackdrop, heroDrawing } from '../../data/plans';
     padding: 72px 0;
   }
   h1 {
-    font-size: clamp(2.75rem, 4.55vw, 4.25rem);
+    font-size: 56px;
     text-wrap: balance;
   }
   .hero-description {
@@ -126,29 +126,28 @@ import { heroBackdrop, heroDrawing } from '../../data/plans';
     left: 17%;
     width: clamp(72px, 9vw, 132px);
   }
-  @media (max-width: 900px) {
+  /* Hasta 1248px (tablets, notebooks chicas y celulares) el texto ocupa todo el ancho */
+  @media (max-width: 1248px) {
     .hero-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       min-height: 0;
-    }
-    h1 {
-      font-size: clamp(38px, 5.5vw, 56px);
+      gap: 0;
     }
     .hero-copy {
-      padding: 65px 0;
+      max-width: 760px;
+      padding-block: 64px 0;
+    }
+    h1 {
+      font-size: 52px;
     }
     .hero-art {
-      margin-block: 40px 46px;
+      margin-block: 40px 56px;
     }
     .hero-facade {
-      width: 150%;
+      width: min(125%, 1180px);
     }
   }
   @media (max-width: 760px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
     .hero-copy {
       padding-block: 36px 24px;
     }
@@ -163,12 +162,48 @@ import { heroBackdrop, heroDrawing } from '../../data/plans';
       width: 150%;
     }
   }
+  /* Tablet (651 a 1248px): la fachada queda detrás del texto, del lado
+     derecho y muy suave, para que el título y la descripción se lean bien */
+  @media (min-width: 651px) and (max-width: 1248px) {
+    .hero-grid {
+      position: relative;
+      min-height: 600px;
+      align-items: center;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      padding-block: 72px;
+    }
+    /* Mismo tamaño que en escritorio, centrada en alto y anclada a la derecha */
+    .hero-art {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: -260px;
+      width: 1000px;
+      margin: 0;
+      transform: translateY(-50%);
+      opacity: 0.28;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 40%);
+      mask-image: linear-gradient(90deg, transparent, black 40%);
+    }
+    .hero-facade {
+      width: 100%;
+    }
+    /* Con la casa detrás del texto, la planta de fondo sobra */
+    .hero > :global(.plan-backdrop) {
+      display: none;
+    }
+  }
   @media (max-width: 650px) {
     .hero-copy {
       padding: 36px 0 24px;
     }
     h1 {
-      font-size: clamp(2.125rem, 9vw, 3.5rem);
+      font-size: 36px;
     }
     .hero-description {
       font-size: 1rem;
@@ -177,8 +212,9 @@ import { heroBackdrop, heroDrawing } from '../../data/plans';
     .hero-actions {
       gap: 12px 25px;
     }
-    .hero-facade :global(.l-structure path) {
-      stroke-width: 2;
+    /* En celular la fachada no se muestra: queda solo la planta suave de fondo */
+    .hero-art {
+      display: none;
     }
   }
 </style>

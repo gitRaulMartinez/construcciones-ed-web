@@ -105,21 +105,61 @@ import { waLink } from '../../data/site';
     color: var(--color-text-muted);
   }
 
-  @media (max-width: 1050px) {
-    .steps {
+  /* Hasta 1248px el texto ocupa todo el ancho, como en la portada */
+  @media (max-width: 1248px) {
+    .work-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 56px;
+    }
+    .work-copy {
+      max-width: 720px;
+    }
+    .work-drawing {
+      width: min(115%, 1120px);
     }
   }
-  @media (max-width: 900px) {
+  /* Tablet (651 a 1248px): igual que la portada, los dibujos quedan detrás
+     del texto, del lado derecho, muy suaves y con el tamaño de escritorio */
+  @media (min-width: 651px) and (max-width: 1248px) {
     .work-grid {
-      gap: 45px;
+      position: relative;
+    }
+    .work-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+    }
+    .work-art {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: -220px;
+      width: 860px;
+      transform: translateY(-50%);
+      opacity: 0.28;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 40%);
+      mask-image: linear-gradient(90deg, transparent, black 40%);
+    }
+    .work-drawing {
+      width: 100%;
+    }
+    /* Con los dibujos detrás del texto, la planta de fondo sobra */
+    .work > :global(.plan-backdrop) {
+      display: none;
     }
   }
   @media (max-width: 650px) {
     .work-grid {
-      grid-template-columns: 1fr;
       gap: 38px;
+    }
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    /* En celular los dibujos no se muestran: queda solo la planta suave de fondo */
+    .work-art {
+      display: none;
     }
   }
 </style>

@@ -6,6 +6,13 @@
   background: var(--color-white);
   font-synthesis: none;
   scroll-behavior: smooth;
+  /* El header queda fijo arriba: los enlaces internos no quedan tapados */
+  scroll-padding-top: 94px;
+}
+@media (max-width: 650px) {
+  :root {
+    scroll-padding-top: 72px;
+  }
 }
 * {
   box-sizing: border-box;
@@ -170,7 +177,8 @@ h2 em {
 }
 .section h2,
 .contact h2 {
-  font-size: clamp(38px, 4.3vw, 62px);
+  /* Tamaños fijos por tipo de pantalla: no se achican con el ancho */
+  font-size: 56px;
 }
 .section-head {
   display: flex;
@@ -188,7 +196,7 @@ h2 em {
 }
 .section-lead {
   margin: 18px 0 0;
-  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-size: 1.1875rem;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
@@ -198,7 +206,17 @@ h2 em {
   margin-bottom: 6px;
 }
 
+@media (max-width: 1248px) {
+  .section h2,
+  .contact h2 {
+    font-size: 48px;
+  }
+}
 @media (max-width: 900px) {
+  .section h2,
+  .contact h2 {
+    font-size: 42px;
+  }
   .wrap {
     width: min(100% - 48px, 1320px);
   }
@@ -219,6 +237,13 @@ h2 em {
   }
   .section {
     --section-pad: 75px;
+  }
+  .section h2,
+  .contact h2 {
+    font-size: 36px;
+  }
+  .section-lead {
+    font-size: 1.0625rem;
   }
   .section-head {
     display: block;

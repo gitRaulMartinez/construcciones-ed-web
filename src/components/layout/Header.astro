@@ -9,22 +9,66 @@ const links = [
 ];
 ---
 
+<!-- Fijo arriba al bajar. En celular el menú se abre con el botón hamburguesa
+     (sin JS los enlaces quedan visibles debajo de la marca). -->
 <header class="header">
   <div class="wrap header-inner">
     <a href="#inicio" class="brand" aria-label={`${site.name}, ir al inicio`}>
       <img src="/logo.svg" alt="" width="56" height="56" />
       <span><strong>Construcciones <b>ED</b></strong><small>{site.tagline.toUpperCase()}</small></span>
     </a>
-    <nav aria-label="Navegación principal">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" hidden>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Navegación principal">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a class="menu-cta" href={waLink()} target="_blank" rel="noopener noreferrer">Hablemos <Icon name="arrow-up-right" /></a>
     </nav>
     <a class="header-cta" href={waLink()} target="_blank" rel="noopener noreferrer">Hablemos <Icon name="arrow-up-right" /></a>
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = header?.querySelector<HTMLElement>('.menu');
+
+  if (header && toggle && menu) {
+    const mobile = window.matchMedia('(max-width: 650px)');
+
+    const setOpen = (open: boolean) => {
+      header.dataset.menu = open ? 'open' : 'closed';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+
+    toggle.hidden = false;
+    setOpen(false);
+
+    toggle.addEventListener('click', () => setOpen(header.dataset.menu !== 'open'));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.dataset.menu === 'open') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (header.dataset.menu === 'open' && !header.contains(event.target as Node)) setOpen(false);
+    });
+    mobile.addEventListener('change', () => setOpen(false));
+  }
+</script>
+
 <style>
   .header {
-    height: 94px;
+    --header-height: 94px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-height);
     background: var(--color-white);
     border-bottom: 1px solid var(--color-line-faint);
   }
@@ -35,14 +79,18 @@ const links = [
     justify-content: space-between;
     gap: 30px;
   }
-  nav {
+  .menu {
     display: flex;
     gap: 42px;
     font-size: 0.9375rem;
     font-weight: 600;
   }
-  nav a:hover {
+  .menu a:hover {
     color: var(--color-red);
+  }
+  .menu-cta,
+  .menu-toggle {
+    display: none;
   }
   .header-cta {
     font-size: 0.9375rem;
@@ -57,28 +105,111 @@ const links = [
   }
   .header-cta:hover {
     background: var(--color-ink);
-    color: white;
+    color: var(--color-white);
   }
 
   @media (max-width: 1050px) {
-    nav {
+    .menu {
       gap: 18px;
     }
     .header-cta {
       display: none;
     }
   }
+
+  /* Celular: hamburguesa y menú desplegable debajo de la barra */
   @media (max-width: 650px) {
     .header {
-      height: auto;
-      min-height: 80px;
+      --header-height: 72px;
     }
-    .header-inner {
+    .menu-toggle:not([hidden]) {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-right: -10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+    .menu-toggle:focus-visible {
+      outline: 3px solid var(--color-red);
+      outline-offset: 2px;
+    }
+    .menu-bars {
+      position: relative;
+      width: 24px;
+      height: 16px;
+    }
+    .menu-bars span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+    }
+    .menu-bars span:nth-child(1) { top: 0; }
+    .menu-bars span:nth-child(2) { top: 7px; }
+    .menu-bars span:nth-child(3) { top: 14px; }
+    [data-menu='open'] .menu-bars span:nth-child(1) {
+      top: 7px;
+      transform: rotate(45deg);
+    }
+    [data-menu='open'] .menu-bars span:nth-child(2) {
+      opacity: 0;
+    }
+    [data-menu='open'] .menu-bars span:nth-child(3) {
+      top: 7px;
+      transform: rotate(-45deg);
+    }
+
+    /* Con JS: panel que baja desde la barra */
+    [data-menu] .menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 20px 20px;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-line);
+      box-shadow: 0 18px 30px -24px var(--color-ink);
+      font-size: 1rem;
+    }
+    [data-menu='closed'] .menu {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+    [data-menu] .menu a {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--color-line-faint);
+    }
+    [data-menu] .menu .menu-cta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding: 0 20px;
+      border: 1px solid var(--color-ink);
+      font-weight: 700;
+    }
+
+    /* Sin JS: los enlaces quedan debajo de la marca */
+    .header:not([data-menu]) {
+      height: auto;
+    }
+    .header:not([data-menu]) .header-inner {
       flex-wrap: wrap;
       padding: 12px 0;
       gap: 10px;
     }
-    nav {
+    .header:not([data-menu]) .menu {
       width: 100%;
       justify-content: space-between;
       border-top: 1px solid var(--color-line-faint);
@@ -86,10 +217,30 @@ const links = [
       font-size: 0.8125rem;
       gap: 8px;
     }
-    nav a {
+    .header:not([data-menu]) .menu a {
       min-height: 44px;
       display: flex;
       align-items: center;
+    }
+  }
+  /* Celulares angostos: la marca se achica para que entre la hamburguesa */
+  @media (max-width: 400px) {
+    .brand {
+      gap: 8px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+    }
+    .brand small {
+      font-size: 0.625rem;
+      letter-spacing: 0.03em;
+    }
+  }
+  @media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+    .menu-bars span,
+    [data-menu] .menu {
+      transition: transform 0.25s var(--ease-out), opacity 0.2s ease, top 0.25s var(--ease-out), visibility 0.25s;
     }
   }
 </style>

@@ -12,7 +12,7 @@ Landing page en Astro 7 (estática) para Construcciones ED, del Maestro Mayor de
 
 - `src/pages/index.astro`: solo arma las secciones.
 - `src/layouts/BaseLayout.astro`: head, SEO, JSON-LD, Header, Footer, WhatsAppFab y CSS global.
-- `src/components/sections/`: Hero, Services, Work, Professional, Contact. Cada una con su `<style>` scoped y sus media queries.
+- `src/components/sections/`: Hero, Specialties (cinta que corre bajo la portada), Services, Work, Professional, Contact. Cada una con su `<style>` scoped y sus media queries.
 - `src/components/ui/`: Button, Eyebrow, SectionHead, ServiceVisual, Cota (línea de cota decorativa), SideCota (cota vertical en el margen de una sección), NorthSymbol (norte de plano), PlanBackdrop (planta suave de fondo), Icon (SVG).
 - `src/components/layout/`: Header, Footer, WhatsAppFab.
 - `src/data/`: `site.ts` (teléfono, `waLink()`, matrícula, zona), `services.ts`, `steps.ts`, `plans.ts` (imports de los planos).

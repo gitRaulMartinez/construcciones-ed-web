@@ -3,7 +3,9 @@ import Cota from '../ui/Cota.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import NorthSymbol from '../ui/NorthSymbol.astro';
 import SideCota from '../ui/SideCota.astro';
+import { Image } from 'astro:assets';
 import { site } from '../../data/site';
+import oldLogo from '../../assets/brand/logo-anterior.webp';
 
 const { professional, location } = site;
 ---
@@ -33,6 +35,14 @@ const { professional, location } = site;
       <div class="credentials">
         <div><small>PROFESIONAL</small><strong>{professional.shortName}</strong><span>{professional.title}</span></div>
         <div><small>MATRÍCULA</small><strong>{professional.license}</strong><span>{location.label}</span></div>
+        <!-- Logo con el que firmaba sus trabajos antes de Construcciones ED -->
+        <Image
+          class="old-brand"
+          src={oldLogo}
+          alt={`Logo anterior de ${professional.shortName}`}
+          widths={[220, 450, 900]}
+          sizes="(max-width: 490px) calc(100vw - 40px), 110px"
+        />
       </div>
     </div>
   </div>
@@ -142,6 +152,31 @@ const { professional, location } = site;
     padding-top: 26px;
     margin-top: 40px;
   }
+  /* Hasta 1248px, menos espacio entre la lámina ED y el texto */
+  @media (max-width: 1248px) {
+    .professional-grid {
+      gap: 48px;
+    }
+  }
+  /* Desde 1080px para abajo se saca la lámina ED y el texto ocupa todo el ancho */
+  @media (max-width: 1080px) {
+    .professional-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .professional-sheet {
+      display: none;
+    }
+    .professional-copy {
+      max-width: 720px;
+    }
+  }
+  /* Logo anterior al final de la fila de credenciales */
+  .old-brand {
+    width: 110px;
+    height: auto;
+    margin-left: auto;
+    align-self: center;
+  }
   .credentials div {
     display: flex;
     flex-direction: column;
@@ -163,10 +198,13 @@ const { professional, location } = site;
 
   @media (max-width: 900px) {
     .professional-grid {
-      gap: 45px;
+      gap: 40px;
     }
   }
   @media (max-width: 650px) {
+    .old-brand {
+      width: 88px;
+    }
     .professional-grid {
       grid-template-columns: 1fr;
       gap: 38px;
@@ -197,6 +235,15 @@ const { professional, location } = site;
     }
     .credentials {
       gap: 32px;
+    }
+  }
+  /* 490px o menos: el logo pasa abajo, centrado y a todo el ancho */
+  @media (max-width: 490px) {
+    .old-brand {
+      flex-basis: 100%;
+      width: 100%;
+      max-width: 100%;
+      margin: 8px 0 0;
     }
   }
 </style>

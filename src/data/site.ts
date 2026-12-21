@@ -15,7 +15,7 @@ export const site = {
     titleShort: 'MMO',
     license: 'MP 647',
   },
-  /** Especialidades que se destacan en la cinta debajo de la portada (pedido del cliente). */
+  /** Especialidades que se destacan en la cinta de arriba de la portada (pedido del cliente). */
   specialties: ['Arquitectura', 'Estructura', 'Instalación eléctrica'],
   location: {
     city: 'Orán',

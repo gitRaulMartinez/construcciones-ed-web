@@ -5,9 +5,14 @@ const WHATSAPP_NUMBER = '5493878778684';
 export const site = {
   name: 'Construcciones ED',
   tagline: 'Diseño técnico y relevamientos',
-  title: 'Construcciones ED | Planos y proyectos en Salta',
+  title: 'Planos y Maestro Mayor de Obras en Orán | Construcciones ED',
   description:
-    'Planos municipales, regularización de obras, relevamientos, ampliaciones y dirección de obra en Orán y Salta. Construcciones ED, Maestro Mayor de Obras Esteban Durán.',
+    'Planos municipales, regularización de obras, relevamientos, ampliaciones y dirección de obra en Orán y Salta. Esteban Durán, MMO MP 647. Presupuesto sin cargo.',
+  /** Imagen que se ve al compartir el enlace (public/, 1200 × 630). */
+  shareImage: {
+    src: '/compartir.png',
+    alt: 'Construcciones ED: planos, regularización de obras y relevamientos en Orán y Salta',
+  },
   professional: {
     fullName: 'Esteban Ezequiel Durán',
     shortName: 'Esteban Durán',

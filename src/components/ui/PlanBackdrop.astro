@@ -1,15 +1,18 @@
 ---
-// Fondo decorativo: una planta real en tinta muy suave a la izquierda de la sección,
-// que se desvanece hacia la derecha (en celular, hacia abajo). La sección necesita
+// Fondo decorativo: un plano real en tinta muy suave, de un lado de la sección, que se
+// desvanece hacia el otro (en celular, hacia abajo). La sección necesita
 // position: relative, isolation: isolate y overflow: hidden.
+// Dentro de .on-dark el dibujo va en blanco.
 interface Props {
   /** URL del SVG (se usa como máscara: solo importa la forma, no el color). */
   src: string;
+  side?: 'left' | 'right';
+  class?: string;
 }
-const { src } = Astro.props;
+const { src, side = 'left', class: className } = Astro.props;
 ---
 
-<div class="plan-backdrop" aria-hidden="true" style={`--plan-url: url("${src}")`}></div>
+<div class:list={['plan-backdrop', side === 'right' && 'is-right', className]} aria-hidden="true" style={`--plan-url: url("${src}")`}></div>
 
 <style>
   .plan-backdrop {
@@ -29,6 +32,20 @@ const { src } = Astro.props;
     opacity: 0.09;
     -webkit-mask: var(--plan-url) left 40px top 50% / auto 105% no-repeat;
     mask: var(--plan-url) left 40px top 50% / auto 105% no-repeat;
+  }
+  :global(.on-dark) > .plan-backdrop::before {
+    background: var(--color-white);
+    opacity: 0.13;
+  }
+  .is-right {
+    inset: -8% -4% -8% auto;
+    width: min(66%, 1000px);
+    -webkit-mask-image: linear-gradient(270deg, black 35%, transparent 95%);
+    mask-image: linear-gradient(270deg, black 35%, transparent 95%);
+  }
+  .is-right::before {
+    -webkit-mask-position: right 0 top 50%;
+    mask-position: right 0 top 50%;
   }
   @media (max-width: 760px) {
     .plan-backdrop {

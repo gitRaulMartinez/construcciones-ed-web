@@ -5,9 +5,9 @@ import { animate } from 'motion/mini';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const settle: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const revealSelector = [
-  '.section h2, .contact h2',
-  '.section-head > p, .section-lead, .work-copy > p:not(.eyebrow), .professional-copy > p:not(.eyebrow), .contact-inner p:not(.eyebrow)',
-  '.work-copy .text-link, .contact .button',
+  '.section h2',
+  '.section-head > p, .section-lead, .work-copy > p:not(.eyebrow), .professional-copy > p:not(.eyebrow), .permits-copy > p:not(.eyebrow)',
+  '.work-copy .text-link',
 ].join(', ');
 
 if (typeof Element.prototype.animate === 'function' && 'IntersectionObserver' in window) {

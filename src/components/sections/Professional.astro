@@ -2,15 +2,19 @@
 import Cota from '../ui/Cota.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import NorthSymbol from '../ui/NorthSymbol.astro';
+import PlanBackdrop from '../ui/PlanBackdrop.astro';
 import SideCota from '../ui/SideCota.astro';
 import { Image } from 'astro:assets';
+import { professionalBackdrop } from '../../data/plans';
 import { site } from '../../data/site';
+import logo from '../../assets/brand/logo-ed.webp';
 import oldLogo from '../../assets/brand/logo-anterior.webp';
 
 const { professional, location } = site;
 ---
 
-<section id="sobre-mi" class="section professional">
+<section id="sobre-mi" class="section professional on-dark">
+  <PlanBackdrop src={professionalBackdrop} side="right" />
   <SideCota side="right" segments={2} />
   <div class="wrap professional-grid">
     <!-- Bloque de marca armado como una lámina: margen, norte, cotas y rótulo.
@@ -20,7 +24,7 @@ const { professional, location } = site;
       <Cota class="sheet-cota-side" vertical />
       <div class="professional-mark">
         <NorthSymbol class="mark-north" />
-        <span class="mark-logo">ED</span>
+        <Image class="mark-logo" src={logo} alt={`Logo de ${site.name}`} widths={[300, 500]} sizes="300px" />
         <div class="rotulo" aria-hidden="true">
           <div class="rotulo-main"><small>{site.name.toUpperCase()}</small><strong>{site.tagline}</strong></div>
           <div><small>ZONA</small><strong>{location.label}</strong></div>
@@ -49,6 +53,10 @@ const { professional, location } = site;
 </section>
 
 <style>
+  .professional {
+    isolation: isolate;
+    overflow: hidden;
+  }
   .professional-grid {
     display: grid;
     grid-template-columns: 0.85fr 1fr;
@@ -56,7 +64,7 @@ const { professional, location } = site;
     align-items: center;
   }
   .professional-copy > p:not(.eyebrow) {
-    color: var(--color-text-muted);
+    color: var(--color-on-dark-muted);
     line-height: 1.7;
     font-size: 1rem;
     max-width: 490px;
@@ -75,11 +83,11 @@ const { professional, location } = site;
   }
   .professional-sheet :global(.sheet-cota-top) {
     grid-column: 2;
-    color: var(--color-label);
+    color: var(--color-on-dark-muted);
   }
   .professional-sheet :global(.sheet-cota-side) {
     grid-row: 2;
-    color: var(--color-label);
+    color: var(--color-on-dark-muted);
   }
   .professional-mark {
     grid-column: 2;
@@ -89,32 +97,30 @@ const { professional, location } = site;
     flex-direction: column;
     justify-content: space-between;
     padding: 34px 34px 0;
-    background: var(--color-ink);
-    color: var(--color-white);
-    box-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-red);
+    background: var(--color-white);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    box-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-accent);
   }
   /* Margen de la lámina */
   .professional-mark::before {
     content: "";
     position: absolute;
     inset: 12px;
-    border: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+    border: 1px solid var(--color-line-strong);
     pointer-events: none;
   }
   .professional-mark :global(.mark-north) {
-    --north-ink: var(--color-white);
-    --north-paper: var(--color-ink);
-    --north-accent: var(--color-red-on-dark);
+    --north-paper: var(--color-white);
     position: absolute;
     top: 30px;
     right: 30px;
     width: clamp(64px, 7vw, 92px);
   }
   .mark-logo {
-    font-size: 150px;
-    font-weight: 700;
-    letter-spacing: -0.1em;
-    line-height: 1;
+    width: min(300px, 62%);
+    height: auto;
+    margin: 22px 0 32px 8px;
   }
   /* Rótulo, como el cuadro de datos de un plano */
   .rotulo {
@@ -122,7 +128,7 @@ const { professional, location } = site;
     display: grid;
     grid-template-columns: 1.6fr 1fr 0.7fr;
     margin: 0 -22px 12px;
-    border-top: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+    border-top: 1px solid var(--color-line-strong);
   }
   .rotulo > div {
     display: grid;
@@ -131,13 +137,13 @@ const { professional, location } = site;
     min-width: 0;
   }
   .rotulo > div + div {
-    border-left: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+    border-left: 1px solid var(--color-line-strong);
   }
   .rotulo small {
     font-size: 0.625rem;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: var(--color-red-on-dark);
+    color: var(--color-accent-text);
   }
   .rotulo strong {
     font-size: 0.875rem;
@@ -148,7 +154,7 @@ const { professional, location } = site;
     display: flex;
     gap: clamp(16px, 4vw, 64px);
     flex-wrap: wrap;
-    border-top: 1px solid var(--color-line-soft);
+    border-top: 1px solid var(--color-on-dark-line);
     padding-top: 26px;
     margin-top: 40px;
   }
@@ -173,6 +179,7 @@ const { professional, location } = site;
   /* Logo anterior al final de la fila de credenciales */
   .old-brand {
     width: 110px;
+    filter: var(--logo-outline);
     height: auto;
     margin-left: auto;
     align-self: center;
@@ -185,7 +192,7 @@ const { professional, location } = site;
   .credentials small {
     font-size: 0.8125rem;
     letter-spacing: 1.5px;
-    color: var(--color-red);
+    color: var(--color-accent-on-dark);
     font-weight: 700;
   }
   .credentials strong {
@@ -193,7 +200,7 @@ const { professional, location } = site;
   }
   .credentials span {
     font-size: 1rem;
-    color: var(--color-text-muted);
+    color: var(--color-on-dark-muted);
   }
 
   @media (max-width: 900px) {
@@ -216,9 +223,6 @@ const { professional, location } = site;
       min-height: 320px;
       padding: 26px 26px 0;
     }
-    .mark-logo {
-      font-size: 110px;
-    }
     .rotulo {
       grid-template-columns: 1fr 1fr;
       margin-inline: -14px;
@@ -228,10 +232,10 @@ const { professional, location } = site;
     }
     .rotulo > div:nth-child(2) {
       border-left: 0;
-      border-top: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+      border-top: 1px solid var(--color-line-strong);
     }
     .rotulo > div:nth-child(3) {
-      border-top: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+      border-top: 1px solid var(--color-line-strong);
     }
     .credentials {
       gap: 32px;

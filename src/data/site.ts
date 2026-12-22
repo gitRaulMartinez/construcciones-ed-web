@@ -20,8 +20,6 @@ export const site = {
     titleShort: 'MMO',
     license: 'MP 647',
   },
-  /** Especialidades que se destacan en la cinta de arriba de la portada (pedido del cliente). */
-  specialties: ['Arquitectura', 'Estructura', 'Instalación eléctrica'],
   location: {
     city: 'Orán',
     region: 'Salta',
@@ -34,7 +32,7 @@ export const site = {
     href: 'tel:+5493878778684',
     international: '+54 9 387 877-8684',
   },
-  /** Contacto secundario (el principal es WhatsApp). */
+  /** Contacto secundario (el principal es WhatsApp). La página muestra el primero. */
   emails: ['estebanduran.pin@gmail.com', 'estebanezduran@gmail.com'],
 } as const;
 

@@ -24,13 +24,35 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:focus-visible {
-  outline: 3px solid var(--color-red);
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-accent-text);
   outline-offset: 4px;
 }
 ::selection {
-  background: var(--color-red);
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Secciones sobre azul: foco y etiquetas en los tonos claros */
+.on-dark {
+  background: var(--color-ink);
   color: var(--color-white);
+}
+.on-dark :is(a, button):focus-visible {
+  outline-color: var(--color-white);
+}
+.on-dark :is(h1, h2) em {
+  color: var(--color-accent);
+}
+.on-dark .eyebrow {
+  color: var(--color-on-dark-muted);
 }
 
 /* Contenedor */
@@ -67,9 +89,6 @@ a:focus-visible {
   letter-spacing: -0.9px;
   display: block;
 }
-.brand b {
-  color: var(--color-red);
-}
 .brand small {
   display: block;
   font-size: 0.75rem;
@@ -94,7 +113,7 @@ a:focus-visible {
   display: block;
   width: 26px;
   height: 2px;
-  background: var(--color-red);
+  background: var(--color-accent);
 }
 h1,
 h2 {
@@ -102,14 +121,12 @@ h2 {
   letter-spacing: -0.04em;
   line-height: 1.1;
   margin: 0;
+  text-wrap: balance;
 }
 h1 em,
 h2 em {
   font-style: normal;
-  color: var(--color-red);
-}
-.red {
-  color: var(--color-red);
+  color: var(--color-accent-text);
 }
 
 /* Íconos */
@@ -130,28 +147,28 @@ h2 em {
   padding: 0 22px;
   font-size: 1rem;
   font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.18s ease, box-shadow 0.2s ease;
 }
 .button:is(:hover, :focus-visible) {
-  box-shadow: 0 4px 0 var(--color-ink);
+  box-shadow: 0 4px 0 var(--button-shadow, var(--color-ink));
 }
 .button:active {
-  box-shadow: 0 1px 0 var(--color-ink);
+  box-shadow: 0 1px 0 var(--button-shadow, var(--color-ink));
 }
-.button-red {
+.on-dark .button {
+  --button-shadow: var(--color-white);
+}
+/* Letra blanca sobre naranja: no bajar de 19px en negrita (ver --color-accent-button) */
+.button-accent {
+  font-size: 1.1875rem;
   color: var(--color-white);
-  background: var(--color-red);
+  background: var(--color-accent-button);
 }
-.button-red:is(:hover, :active) {
-  background: var(--color-red-dark);
-}
-.button-white {
-  background: var(--color-white);
-  color: var(--color-ink);
-  flex-shrink: 0;
-}
-.button-white:is(:hover, :active) {
-  background: var(--color-white-hover);
+.button-accent:is(:hover, :active) {
+  background: var(--color-accent-button-hover);
 }
 .button .icon,
 .text-link .icon {
@@ -166,7 +183,7 @@ h2 em {
   min-height: 48px;
 }
 .text-link:hover {
-  color: var(--color-red);
+  color: var(--color-accent-text);
 }
 
 /* Secciones */
@@ -175,8 +192,7 @@ h2 em {
   --section-pad: 130px;
   padding: var(--section-pad) 0;
 }
-.section h2,
-.contact h2 {
+.section h2 {
   /* Tamaños fijos por tipo de pantalla: no se achican con el ancho */
   font-size: 56px;
 }
@@ -207,14 +223,12 @@ h2 em {
 }
 
 @media (max-width: 1248px) {
-  .section h2,
-  .contact h2 {
+  .section h2 {
     font-size: 48px;
   }
 }
 @media (max-width: 900px) {
-  .section h2,
-  .contact h2 {
+  .section h2 {
     font-size: 42px;
   }
   .wrap {
@@ -228,18 +242,13 @@ h2 em {
   .wrap {
     width: calc(100% - 40px);
   }
-  .brand img {
-    width: 46px;
-    height: 46px;
-  }
   .brand strong {
     font-size: 16px;
   }
   .section {
     --section-pad: 75px;
   }
-  .section h2,
-  .contact h2 {
+  .section h2 {
     font-size: 36px;
   }
   .section-lead {
@@ -255,7 +264,7 @@ h2 em {
 }
 
 /* Dibujos de plano por capas (SVG de tools/plano-a-svg.py sin --simple, en línea).
-   Las capas toman los colores de la marca; el rojo marca lo que se construye. */
+   Las capas toman los colores de la marca; el naranja marca lo que se construye. */
 .plan-drawing path {
   fill: none;
   stroke: var(--color-ink);
@@ -274,7 +283,7 @@ h2 em {
   stroke-width: 0.5px;
 }
 .plan-drawing .l-accent path {
-  stroke: var(--color-red);
+  stroke: var(--color-accent);
   stroke-width: 0.9px;
 }
 .plan-drawing .l-fill path {
@@ -286,6 +295,6 @@ h2 em {
   stroke: none;
 }
 .plan-drawing .l-accent-fill path {
-  fill: var(--color-red);
+  fill: var(--color-accent);
   stroke: none;
 }

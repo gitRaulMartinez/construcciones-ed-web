@@ -1,119 +1,20 @@
 ---
-import '@fontsource-variable/montserrat';
-import '../styles/tokens.css';
-import '../styles/base.css';
-import '../styles/motion.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
 import Services from '../components/sections/Services.astro';
+import Permits from '../components/sections/Permits.astro';
 import Work from '../components/sections/Work.astro';
 import Professional from '../components/sections/Professional.astro';
-
-import WhatsAppFab from '../components/layout/WhatsAppFab.astro';
-import { site } from '../data/site';
-import { services } from '../data/services';
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const { title = site.title, description = site.description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const home = new URL('/', Astro.site).href;
-const shareImage = new URL(site.shareImage.src, Astro.site).href;
-
-// Datos estructurados para Google: el sitio y el negocio local con sus servicios.
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${home}#sitio`,
-      url: home,
-      name: site.name,
-      inLanguage: 'es-AR',
-      publisher: { '@id': `${home}#negocio` },
-    },
-    {
-      '@type': 'HomeAndConstructionBusiness',
-      '@id': `${home}#negocio`,
-      name: site.name,
-      description: site.description,
-      url: home,
-      logo: new URL('/ed-brand.webp', Astro.site).href,
-      image: shareImage,
-      telephone: site.phone.international,
-      email: site.emails[0],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: site.location.city,
-        addressRegion: site.location.region,
-        addressCountry: site.location.country,
-      },
-      areaServed: [site.location.city, site.location.region],
-      founder: {
-        '@type': 'Person',
-        name: site.professional.fullName,
-        jobTitle: site.professional.title,
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Servicios',
-        itemListElement: services.map((service) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: service.title,
-            description: service.description,
-          },
-        })),
-      },
-    },
-  ],
-};
-const before = "<div class=\"top\"><div class=\"wrap\"><span>Orán, Salta · Maestro Mayor de Obras MP 647</span><span>Consultas y presupuestos sin cargo</span></div></div><header class=\"wrap nav\"><a href=\"#inicio\" class=\"brand\"><img src=\"/ed-brand.webp\" alt=\"Nuevo logo de Construcciones ED\"><span>CONSTRUCCIONES ED<small>DISEÑO TÉCNICO Y RELEVAMIENTOS</small></span></a><nav class=\"navlinks\"><a href=\"#inicio\">Inicio</a><a href=\"#especialidades\">Servicios</a><a href=\"#trabajo\">Nuestro trabajo</a><a href=\"#sobre-mi\">Sobre mí</a><a class=\"contact-tab\" href=\"#contacto\">CONTACTO</a></nav><a class=\"cta nav-contact\" href=\"#contacto\">Solicitar presupuesto</a></header><main id=\"contenido\"><section id=\"inicio\" class=\"hero\"><div class=\"intro\"><p class=\"eyebrow\">ORÁN & SALTA, ARGENTINA</p><h1>Las buenas obras empiezan con un buen plano.</h1><p>Planos de arquitectura, estructuras e instalaciones eléctricas. Te acompañamos desde el relevamiento y el diseño hasta la presentación y los trámites ante las autoridades correspondientes.</p><a class=\"cta\" href=\"#contacto\">Solicitar presupuesto</a><p class=\"note\">Asesoramiento y acompañamiento en trámites · Consultas sin cargo</p></div><div class=\"hero-static\" aria-label=\"Inspiración de fachada\"><div class=\"slide\" style=\"background-image:var(--house-strip);background-position:0% center\"><div class=\"cap\"><strong>Arquitectura contemporánea</strong><small>IMAGEN ILUSTRATIVA</small></div></div></div></section><section id=\"especialidades\" class=\"services wrap\"><span class=\"section-tag\">Nuestros servicios</span><h2 class=\"section-title\">Planos y documentación técnica.</h2><div class=\"services-grid\"><article class=\"service\"><h3>PLANOS DE ARQUITECTURA</h3><p><strong>Relevamientos y ampliaciones</strong><br>Planos de obra nueva y de construcciones existentes, plantas, cortes, fachadas y regularización de obras.</p></article><article class=\"service\"><h3>PLANOS DE ESTRUCTURA</h3><p>Documentación gráfica estructural y coordinación con profesionales habilitados para los cálculos, visados o certificaciones que correspondan.</p></article><article class=\"service\"><h3>PLANOS ELÉCTRICOS</h3><p>Documentación de instalaciones eléctricas y coordinación profesional para las certificaciones que correspondan.</p></article></div><div class=\"support\"><div><span class=\"section-tag\">Acompañamiento profesional</span><h2>Te acompañamos en los trámites ante las autoridades.</h2><p>Te asesoramos y acompañamos durante la preparación de la documentación y la presentación ante el municipio y demás autoridades competentes, según tu proyecto.</p><a class=\"cta\" href=\"#contacto\">Consultar por mi trámite</a></div><div class=\"collegial\"><h3>Trabajo conjunto con colegas</h3><p>Coordinamos con profesionales habilitados, ingenieros matriculados en COPAIPA y los colegios profesionales correspondientes para gestionar las certificaciones eléctricas y estructurales que sean necesarias.</p></div></div></section>";
-const after = "<section id=\"contacto\" class=\"form-sec\"><div class=\"wrap form-grid\"><div><span class=\"section-tag\">Contacto</span><h2 class=\"section-title\">Contanos qué necesitás.</h2><p class=\"desc\">Completá el formulario y te contactaremos para asesorarte sobre tus planos, la documentación y el trámite ante las autoridades.</p><div class=\"slider contact-slider\" aria-label=\"Carrusel de fachadas y maquetas arquitectónicas\"><div class=\"slides\"><div class=\"slide\" style=\"background-image:var(--house-strip);background-position:0% center\"><div class=\"cap\"><strong>Arquitectura contemporánea</strong><small>IMAGEN ILUSTRATIVA</small></div></div><div class=\"slide\" style=\"background-image:var(--house-strip);background-position:50% center\"><div class=\"cap\"><strong>Diseño minimalista</strong><small>IMAGEN ILUSTRATIVA</small></div></div><div class=\"slide\" style=\"background-image:var(--house-strip);background-position:100% center\"><div class=\"cap\"><strong>Materiales y calidez</strong><small>IMAGEN ILUSTRATIVA</small></div></div><div class=\"slide model-slide\" style=\"background-image:var(--model-strip);background-position:0% center\"><div class=\"cap\"><strong>Maqueta de vivienda contemporánea</strong><small>VISUALIZACIÓN ILUSTRATIVA</small></div></div><div class=\"slide model-slide\" style=\"background-image:var(--model-strip);background-position:100% center\"><div class=\"cap\"><strong>Maqueta arquitectónica de detalle</strong><small>VISUALIZACIÓN ILUSTRATIVA</small></div></div></div><div class=\"dots\" aria-label=\"Elegir imagen\"><button aria-label=\"Imagen 1\" aria-current=\"true\"></button><button aria-label=\"Imagen 2\"></button><button aria-label=\"Imagen 3\"></button><button aria-label=\"Imagen 4\"></button><button aria-label=\"Imagen 5\"></button></div><div class=\"arrows\"><button aria-label=\"Anterior\" id=\"prev\">‹</button><button aria-label=\"Pausar carrusel\" id=\"pause\">Ⅱ</button><button aria-label=\"Siguiente\" id=\"next\">›</button></div></div><div class=\"details\"><strong>Esteban Durán</strong><br>Maestro Mayor de Obras · MP 647<br>Orán, Salta<br><a href=\"mailto:estebanduran.pin@gmail.com\">estebanduran.pin@gmail.com</a></div><div class=\"qr-contact\"><a href=\"https://wa.me/5493878778684\" aria-label=\"Abrir WhatsApp de Construcciones ED\"><div class=\"qr-window\"><img src=\"/ed-whatsapp.webp\" alt=\"Código QR de WhatsApp de Construcciones ED\"></div></a><div><strong>Escaneá el QR</strong><p>Contactanos directamente por WhatsApp.</p><a class=\"cta\" href=\"https://wa.me/5493878778684\">Abrir WhatsApp</a></div></div></div><form class=\"contact-form\" id=\"form\"><div class=\"fields\"><div><label for=\"name\">Nombre y apellido *</label><input id=\"name\" required placeholder=\"Tu nombre\" autocomplete=\"name\"></div><div><label for=\"phone\">Teléfono / WhatsApp *</label><input id=\"phone\" required type=\"tel\" placeholder=\"Tu número\" autocomplete=\"tel\"></div><div class=\"full\"><label for=\"email\">Correo electrónico (opcional)</label><input id=\"email\" type=\"email\" placeholder=\"nombre@ejemplo.com\" autocomplete=\"email\"></div><div><label for=\"street\">Calle *</label><input id=\"street\" name=\"street\" required placeholder=\"Ej. Avenida San Martín\" autocomplete=\"address-line1\"></div><div><label for=\"number\">Número *</label><input id=\"number\" name=\"number\" required placeholder=\"Ej. 123 o S/N\"></div><div><label for=\"town\">Localidad *</label><input id=\"town\" required placeholder=\"Ej. Orán\"></div><div><label for=\"service\">Servicio *</label><select id=\"service\" required><option value=\"\">Seleccioná un servicio</option><option>Planos de arquitectura</option><option>Planos de estructura</option><option>Planos eléctricos</option><option>Planos municipales</option><option>Regularización de obra</option><option>Obra nueva</option><option>Ampliación</option><option>Relevamiento</option><option>Dirección de obra</option><option>Otro</option></select></div><div class=\"full\"><label for=\"message\">Descripción del proyecto *</label><textarea id=\"message\" placeholder=\"Contanos sobre tu propiedad o proyecto…\" required></textarea></div></div><div class=\"form-foot\"><button type=\"submit\" class=\"cta\">Enviar consulta por WhatsApp</button><span class=\"privacy\">Al continuar, se abrirá WhatsApp con tu consulta. Podrás revisarla antes de enviarla.</span></div><p id=\"feedback\" role=\"status\" class=\"privacy\"></p></form></div></section><section class=\"local-pride\"><div class=\"wrap\"><h2>TRABAJAMOS PARA ORÁN.<br><span style=\"color:var(--gold)\">SOMOS DE ORÁN.</span></h2></div></section><section class=\"thanks\"><div class=\"wrap\">MUCHAS GRACIAS</div></section></main><footer><div class=\"wrap\"><span>© Construcciones ED · Esteban Durán</span><span>Orán, Salta, Argentina</span></div></footer>";
+import Contact from '../components/sections/Contact.astro';
+import Closing from '../components/sections/Closing.astro';
 ---
 
-<!doctype html>
-<html lang="es-AR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="google-site-verification" content="TMXy4Id5dhP1x0wSU0LK8N8tp4au7xgXDt27D7GO4X8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
-    <title>{title}</title>
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="es_AR" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={shareImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={site.shareImage.alt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <style is:inline>
-:root{--navy:#10263b;--gold:#ff6900;--ink:#152a3a;--muted:#667583;--paper:#f6f7f8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:white}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a,input,textarea,select{outline-offset:5px}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.top{background:var(--navy);color:#fff;font-size:13px;padding:10px 0;letter-spacing:.4px}.top .wrap{display:flex;justify-content:space-between;gap:15px}.nav{display:flex;align-items:center;justify-content:space-between;gap:28px;height:98px;background:#fff}.brand{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:18px;line-height:1.05;letter-spacing:.4px}.brand img{width:90px;height:65px;object-fit:contain}.brand span small{display:block;color:#677681;font-size:10px;letter-spacing:1.8px;margin-top:6px}.navlinks{display:flex;gap:26px;font-size:14px;font-weight:600}.cta{background:var(--gold);color:var(--navy);padding:15px 21px;border-radius:3px;font-weight:bold;display:inline-block;border:0}.hero{background:var(--navy);color:#fff;display:grid;grid-template-columns:43% 57%;min-height:535px;position:relative}.intro{padding:70px 7% 60px max(32px,calc((100vw - 1180px)/2));align-self:center}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:2.5px;color:#ffb16c;margin:0 0 20px}.intro h1{font-size:clamp(35px,4.3vw,65px);line-height:1.05;letter-spacing:-2px;margin:0 0 24px}.intro p:not(.eyebrow){font-size:17px;line-height:1.65;color:#d9e0e5;max-width:460px;margin-bottom:28px}.intro .note{font-size:12px;color:#c1ced8;margin:16px 0 0}.slider{position:relative;min-width:0;overflow:hidden;background:#526473;isolation:isolate}.slides{height:100%;display:flex;transition:transform .8s cubic-bezier(.25,.7,.3,1)}.slide{min-width:100%;background-size:cover;background-position:center;position:relative}.slide:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(1,10,20,.7))}.cap{position:absolute;left:30px;bottom:50px;z-index:1;color:#fff}.cap strong{font-size:26px;display:block;margin-bottom:6px}.cap small{letter-spacing:1px;color:#eef0f3}.arrows{position:absolute;bottom:24px;right:24px;display:flex;gap:8px}.arrows button{width:44px;height:44px;border:1px solid #ffffff80;background:#10263b80;color:#fff;font-size:22px;border-radius:50%}.dots{position:absolute;bottom:20px;left:30px;display:flex;gap:8px}.dots button{width:9px;height:9px;border:0;border-radius:50%;background:#fff7;padding:0}.dots button[aria-current=true]{background:var(--gold);width:24px;border-radius:9px}.services{padding:64px 0 70px}.section-tag{color:#a64600;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:2px}.section-title{font-size:39px;letter-spacing:-1px;margin:9px 0 13px}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.service{padding:26px 25px;background:var(--paper);border-top:3px solid var(--gold)}.service h3{margin:0 0 10px;font-size:20px}.service p{margin:0;color:var(--muted);line-height:1.6}.form-sec{background:#edf1f3;padding:72px 0}.form-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:64px;align-items:start}.form-grid .desc{font-size:17px;line-height:1.65;color:var(--muted)}.details{margin-top:30px;line-height:1.8}.contact-form{padding:30px;background:white;border:1px solid #d9e0e5;box-shadow:0 10px 30px #10263b0d}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-size:13px;font-weight:bold;display:block;margin-bottom:7px}input,select,textarea{display:block;border:1px solid #c5d0d8;border-radius:3px;width:100%;padding:13px;background:white;color:var(--ink)}textarea{resize:vertical;min-height:108px}.full{grid-column:1/-1}.form-foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:20px}.privacy{font-size:12px;line-height:1.5;color:var(--muted)}footer{background:var(--navy);color:#d9e2e9;padding:25px 0;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:20px}.preview{background:#fff3d2;padding:10px;text-align:center;font-size:12px;font-weight:bold;color:#674900}.subnote{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:850px){.hero{grid-template-columns:1fr}.slider{height:400px}.intro{padding:42px 24px}.navlinks{display:none}.wrap{width:calc(100% - 32px)}.form-grid{grid-template-columns:1fr;gap:25px}.services-grid{grid-template-columns:1fr 1fr}.top .wrap{flex-wrap:wrap}.nav{height:82px}.nav .cta{padding:12px;font-size:12px}.brand img{width:70px}.brand span{font-size:15px}}@media(max-width:520px){.services-grid,.fields{grid-template-columns:1fr}.slider{height:330px}.cap strong{font-size:20px}.arrows{bottom:15px;right:13px}.section-title{font-size:32px}.contact-form{padding:20px}.top{font-size:11px}.brand span small{display:none}.form-sec{padding:48px 0}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-:root{--house-strip:url("/ed-houses.webp")} .slide{background-size:300% auto;background-repeat:no-repeat}
-.brand img{width:112px;height:79px;object-fit:contain}.service{border-top:4px solid var(--gold);padding:30px 25px}.service h3{font-size:19px;line-height:1.3;color:var(--navy)}.service p strong{color:var(--ink)}.support{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;margin-top:36px;padding:36px;background:#eff3f5;border-left:5px solid var(--gold)}.support h2{font-size:30px;line-height:1.15;margin:10px 0 14px;letter-spacing:-.5px}.support p{line-height:1.65;color:var(--muted);margin:12px 0 20px}.collegial{padding:24px;background:white;border:1px solid #d9e0e5;align-self:center}.collegial h3{margin:0 0 12px;font-size:21px}.collegial p{margin:0}.local-pride{background:var(--navy);color:white;text-align:center;padding:52px 0;border-top:5px solid var(--gold)}.local-pride h2{font-size:clamp(28px,4.7vw,60px);line-height:1.09;margin:0;letter-spacing:-1px}.local-pride h2 br+*{color:var(--gold)}@media(max-width:850px){.support{grid-template-columns:1fr;gap:18px;padding:24px}.brand img{width:86px;height:65px}.support h2{font-size:27px}}@media(max-width:520px){.brand img{width:79px;height:60px}.service h3{font-size:18px}.brand span{font-size:12px}.nav{gap:10px}}
-.contact-tab{color:var(--navy);font-weight:800;border-bottom:3px solid var(--gold);padding:0 0 8px}.qr-contact{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:white;border:1px solid #d9e0e5;padding:18px;margin-top:24px}.qr-window{position:relative;width:160px;aspect-ratio:1;overflow:hidden;background:white;flex-shrink:0}.qr-window img{position:absolute;width:218.1818%;max-width:none;height:auto;left:-59.0909%;top:-178.7879%;display:block}.qr-contact strong{font-size:18px}.qr-contact p{font-size:13px;line-height:1.5;color:var(--muted);max-width:170px;margin:7px 0 12px}.qr-contact .cta{padding:10px 13px;font-size:13px}.thanks{text-align:center;color:var(--navy);background:#fff;padding:55px 0;font-size:clamp(36px,6.8vw,88px);font-weight:900;letter-spacing:1px}.thanks .wrap{line-height:1.1}@media(max-width:850px){.nav-contact{font-size:0!important}.nav-contact:before{content:"CONTACTO";font-size:13px;font-weight:800}}
-.hero-static{position:relative;min-width:0;overflow:hidden}.hero-static .slide{height:100%;min-height:535px}.contact-slider{height:300px;border-radius:5px;margin:25px 0;isolation:isolate}.contact-slider .cap{left:18px;bottom:56px}.contact-slider .cap strong{font-size:20px}.contact-slider .dots{left:18px;bottom:23px}.contact-slider .arrows{right:12px;bottom:14px;gap:5px}.contact-slider .arrows button{width:38px;height:38px}.contact-slider .model-slide{background-size:200% auto}.contact-slider .slide:after{inset:15% 0 0;background:linear-gradient(transparent,rgba(1,10,20,.78))}@media(max-width:850px){.hero-static .slide{min-height:350px}.contact-slider{height:340px}}@media(max-width:520px){.hero-static .slide{min-height:300px}.contact-slider{height:300px}.contact-slider .cap strong{font-size:18px}}:root{--model-strip:url("/ed-models.webp")}</style>
-  </head>
-  <body>
-    <a class="skip" href="#contenido">Ir al contenido</a>
-    <Fragment set:html={before} />
-    <Services />
-    <Work />
-    <Professional />
-    <Fragment set:html={after} />
-    <WhatsAppFab />
-    <script is:inline src="/ed-contact.js" defer></script>
-    <script>import '../scripts/reveal';</script>
-  </body>
-</html>
+<BaseLayout>
+  <Hero />
+  <Services />
+  <Permits />
+  <Work />
+  <Professional />
+  <Contact />
+  <Closing />
+</BaseLayout>

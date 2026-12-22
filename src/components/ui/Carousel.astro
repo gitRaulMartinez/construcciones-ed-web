@@ -1,0 +1,199 @@
+---
+// Carrusel de la portada: llena su contenedor y las imágenes se funden solas cada 3 s.
+// Los cuadros de la derecha indican cuántas hay y cuál se ve; al tocarlos se elige una.
+// Se detiene con el mouse encima, con el foco adentro y con prefers-reduced-motion.
+// Sin JS queda la primera imagen, sin cuadros.
+import { Image } from 'astro:assets';
+import type { GalleryImage } from '../../data/gallery';
+
+interface Props {
+  images: GalleryImage[];
+  label: string;
+  /** Aclaración que acompaña a todas las imágenes. */
+  note: string;
+  sizes: string;
+}
+
+const { images, label, note, sizes } = Astro.props;
+---
+
+<div class="carousel" role="group" aria-roledescription="carrusel" aria-label={label}>
+  {images.map((image, i) => (
+    <figure class:list={['slide', i === 0 && 'is-active']} aria-hidden={i === 0 ? undefined : 'true'}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={[400, 800, 1200, image.src.width].filter((width, i, all) => width <= image.src.width && all.indexOf(width) === i)}
+        sizes={sizes}
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'low'}
+      />
+      <figcaption><strong>{image.title}</strong><span>{note}</span></figcaption>
+    </figure>
+  ))}
+  <div class="markers" hidden>
+    {images.map((image, i) => (
+      <button type="button" aria-label={`Imagen ${i + 1} de ${images.length}: ${image.title}`} aria-current={i === 0 ? 'true' : undefined}></button>
+    ))}
+  </div>
+</div>
+
+<script>
+  const INTERVAL = 3000;
+
+  for (const carousel of document.querySelectorAll<HTMLElement>('.carousel')) {
+    const slides = [...carousel.querySelectorAll<HTMLElement>('.slide')];
+    const markers = carousel.querySelector<HTMLElement>('.markers');
+    if (!markers || slides.length < 2) continue;
+
+    const buttons = [...markers.querySelectorAll('button')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer: number | undefined;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === current);
+        if (i === current) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
+      buttons.forEach((button, i) => {
+        if (i === current) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+    };
+    // Cada cambio a mano reinicia la cuenta, para que la imagen elegida no pase enseguida
+    const restart = () => {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        const held = carousel.matches(':hover') || carousel.querySelector(':focus-visible');
+        if (!reducedMotion.matches && !held && !document.hidden) show(current + 1);
+      }, INTERVAL);
+    };
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      show(i);
+      restart();
+    }));
+
+    // Deslizar con el dedo
+    let startX = 0;
+    let startY = 0;
+    carousel.addEventListener('touchstart', ({ touches }) => {
+      startX = touches[0].clientX;
+      startY = touches[0].clientY;
+    }, { passive: true });
+    carousel.addEventListener('touchend', ({ changedTouches }) => {
+      const dx = changedTouches[0].clientX - startX;
+      const dy = changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+      show(current + (dx < 0 ? 1 : -1));
+      restart();
+    }, { passive: true });
+
+    markers.hidden = false;
+    restart();
+  }
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-ink-raised);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease, visibility 0.9s;
+  }
+  .slide.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Degradado para que el texto y los cuadros se lean sobre cualquier foto */
+  .slide::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--color-ink) 92%, transparent));
+  }
+  figcaption {
+    position: absolute;
+    z-index: 1;
+    left: 32px;
+    right: 200px;
+    bottom: 28px;
+    display: grid;
+    gap: 4px;
+  }
+  figcaption strong {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  figcaption span {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .markers {
+    position: absolute;
+    z-index: 2;
+    right: 24px;
+    bottom: 22px;
+    display: flex;
+  }
+  .markers[hidden] {
+    display: none;
+  }
+  /* El cuadro es chico, pero el área para tocarlo mide 44px de alto */
+  button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-white);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  button:hover::before {
+    background: var(--color-white);
+  }
+  button[aria-current]::before {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  @media (max-width: 650px) {
+    figcaption {
+      left: 20px;
+      right: 164px;
+      bottom: 20px;
+    }
+    figcaption strong {
+      font-size: 1rem;
+    }
+    .markers {
+      right: 12px;
+      bottom: 14px;
+    }
+  }
+</style>

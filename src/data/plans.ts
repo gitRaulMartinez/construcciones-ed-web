@@ -7,22 +7,22 @@ import relevamiento from '../assets/plans/servicios/relevamiento.svg?url';
 import direccionDeObra from '../assets/photos/direccion-de-obra.webp';
 
 /**
- * Dibujo de la portada: fachada extraída del PDF vectorial de un proyecto real
+ * Dibujo del cierre: fachada extraída del PDF vectorial de un proyecto real
  * con tools/plano-a-svg.py. El SVG está en src/assets/plans/fachada-vivienda.svg.
  */
-export const heroDrawing = {
+export const closingDrawing = {
   alt: 'Fachada de una vivienda de tres plantas con balcón, cochera y ladrillo visto, dibujada por Construcciones ED',
 };
 
 /**
  * Dibujos de "Nuestra forma de trabajar": corte y planta del mismo proyecto real,
- * por capas (como la fachada de la portada) para que se dibujen al aparecer.
+ * por capas (como la fachada del cierre) para que se dibujen al aparecer.
  * La planta está girada para quedar alineada debajo del corte.
  * Los SVG están en src/assets/plans/trabajo-corte.svg y trabajo-planta.svg.
  */
 export const workDrawings = {
   corte: {
-    alt: 'Corte longitudinal de una vivienda: planta baja con muro de ladrillo visto y planta alta con los muros nuevos en rojo, bajo techos inclinados',
+    alt: 'Corte longitudinal de una vivienda: planta baja con muro de ladrillo visto y planta alta con los muros nuevos en naranja, bajo techos inclinados',
   },
   planta: {
     alt: 'Planta baja de la misma vivienda: dormitorios, cocina, living, escalera y cochera para dos autos',
@@ -45,7 +45,7 @@ export const servicePlans = {
   municipal: {
     label: 'Planta alta',
     src: municipal,
-    alt: 'Planta de una vivienda con los muros a construir marcados en rojo, como se presenta al municipio',
+    alt: 'Planta de una vivienda con los muros a construir marcados en naranja, como se presenta al municipio',
   },
   regularizacion: {
     label: 'Planta baja',
@@ -60,7 +60,7 @@ export const servicePlans = {
   ampliacion: {
     label: 'Ampliación',
     src: ampliacion,
-    alt: 'Planta de una ampliación con los muros nuevos en rojo',
+    alt: 'Planta de una ampliación con los muros nuevos en naranja',
   },
   relevamiento: {
     label: 'Relevamiento',
@@ -74,14 +74,20 @@ export const servicePlans = {
   },
 } satisfies Record<string, ServicePlan>;
 
-/** Fondo de la portada, a la izquierda: una planta real en tinta muy suave. */
+/** Fondo de la portada, a la izquierda: una planta real en blanco muy suave. */
 export const heroBackdrop = relevamiento;
 
-/** Fondo de "Nuestra forma de trabajar", a la izquierda, igual que la portada. */
-export const workBackdrop = relevamiento;
+/** Fondo de los trámites, a la derecha: planta de una ampliación. */
+export const permitsBackdrop = ampliacion;
 
-/** Fondo de Contacto: una planta real, usada como máscara en blanco. */
-export const contactDrawing = relevamiento;
+/** Fondo de "Sobre mí", a la derecha: planta de una construcción relevada. */
+export const professionalBackdrop = relevamiento;
+
+/** Fondo del cierre, arriba a la derecha: una planta como las que se presentan al municipio. */
+export const closingBackdrop = municipal;
+
+/** Fondo de "Nuestra forma de trabajar", a la izquierda, en tinta muy suave. */
+export const workBackdrop = relevamiento;
 
 export type ServicePlanKey = keyof typeof servicePlans;
 

@@ -1,0 +1,92 @@
+---
+// Cierre: la frase del cliente sobre la fachada de un proyecto real, que se dibuja al aparecer.
+import Facade from '../../assets/plans/fachada-vivienda.svg';
+import PlanBackdrop from '../ui/PlanBackdrop.astro';
+import { closingBackdrop, closingDrawing } from '../../data/plans';
+---
+
+<section class="closing on-dark">
+  <PlanBackdrop src={closingBackdrop} side="right" class="closing-plan" />
+  <div class="wrap">
+    <h2>Trabajamos para Orán. <em>Somos de Orán.</em></h2>
+    <p>Muchas gracias.</p>
+    <div class="closing-art" data-draw>
+      <Facade class="plan-drawing closing-facade" role="img" aria-label={closingDrawing.alt} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    isolation: isolate;
+    padding-top: 96px;
+    overflow: hidden;
+  }
+  h2 {
+    font-size: clamp(2.25rem, 1rem + 4.4vw, 4.5rem);
+  }
+  h2 em {
+    display: block;
+  }
+  p {
+    margin: 22px 0 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-on-dark-muted);
+  }
+  /* Solo arriba, detrás del título: se apaga antes de llegar a la fachada */
+  .closing > :global(.closing-plan) {
+    inset: 0 0 auto auto;
+    width: min(60%, 860px);
+    height: 62%;
+    -webkit-mask-image: radial-gradient(100% 100% at 100% 0, black 35%, transparent);
+    mask-image: radial-gradient(100% 100% at 100% 0, black 35%, transparent);
+  }
+  .closing > :global(.closing-plan)::before {
+    -webkit-mask-size: 100% auto;
+    mask-size: 100% auto;
+    -webkit-mask-position: right 0 top 0;
+    mask-position: right 0 top 0;
+  }
+  .closing-art {
+    margin-top: 48px;
+  }
+  .closing-facade {
+    --draw-step: 5ms;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* La misma fachada, en blanco sobre azul y con el ladrillo en naranja */
+  .closing-facade :global(path) {
+    stroke: var(--color-white);
+  }
+  .closing-facade :global(:is(.l-texture, .l-brick) path) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 0.6px;
+  }
+  .closing-facade :global(.l-texture path) {
+    stroke: var(--color-plan-border);
+  }
+  .closing-facade :global(.l-brick path) {
+    stroke: var(--color-accent);
+  }
+  .closing-facade :global(.l-fill path) {
+    fill: var(--color-on-dark-line);
+    stroke: none;
+  }
+  @media (max-width: 650px) {
+    .closing {
+      padding-top: 72px;
+    }
+    /* Más grande que la pantalla: se ve la casa principal y no una miniatura */
+    .closing-art {
+      margin-inline: -20px;
+    }
+    .closing-facade {
+      width: 190%;
+      margin-left: -90%;
+    }
+  }
+</style>

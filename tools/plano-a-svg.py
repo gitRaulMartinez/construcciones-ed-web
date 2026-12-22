@@ -10,7 +10,7 @@ Los textos del PDF no se copian.
 Requiere PyMuPDF (pip install pymupdf).
 Capas: structure (líneas largas o gruesas, se trazan en la portada), detail (resto en negro),
 texture (gris: piedra, barandas), brick (naranja: ladrillo visto), fill (rellenos negros),
-fill-soft (rellenos grises), accent y accent-fill (rojo municipal: lo que se construye).
+fill-soft (rellenos grises), accent y accent-fill (naranja de la marca: lo que se construye).
 """
 import sys, math, json
 import pymupdf
@@ -125,8 +125,8 @@ def group(name, items):
 parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(w)} {f(h)}">']
 if simple:
     # Las miniaturas se usan como <img>, así que llevan los colores adentro.
-    # Copias de --color-ink, --color-red y --color-label de src/styles/tokens.css.
-    ink, red, gray = "#1f2022", "#b31922", "#5c5d60"
+    # Copias de --color-ink, --color-accent y --color-label de src/styles/tokens.css.
+    ink, red, gray = "#10263b", "#ff6900", "#556676"
     parts.append(
         f"<style>path{{fill:none;stroke:{ink};stroke-linecap:round;stroke-linejoin:round;"
         f"vector-effect:non-scaling-stroke;stroke-width:.6px}}"

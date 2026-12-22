@@ -1,5 +1,5 @@
 ---
-// Botón flotante de WhatsApp. Aparece cuando los botones de la portada salen de la pantalla.
+// Botón flotante de WhatsApp.
 import Icon from '../ui/Icon.astro';
 import { waLink } from '../../data/site';
 ---
@@ -9,12 +9,23 @@ import { waLink } from '../../data/site';
 </a>
 
 <script>
+  // Se oculta mientras se ven los botones de la portada y mientras se completa el formulario,
+  // para no tapar los campos en el celular.
   const fab = document.querySelector<HTMLElement>('.whatsapp');
   const heroActions = document.querySelector<HTMLElement>('.hero-actions');
-  if (fab && heroActions && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      fab.classList.toggle('is-hidden', entry.isIntersecting || entry.boundingClientRect.top > 0);
-    }).observe(heroActions);
+  const form = document.querySelector<HTMLElement>('.contact-form');
+  if (fab && 'IntersectionObserver' in window) {
+    const covered = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        const hide = isIntersecting || (target === heroActions && boundingClientRect.top > 0);
+        if (hide) covered.add(target);
+        else covered.delete(target);
+      }
+      fab.classList.toggle('is-hidden', covered.size > 0);
+      fab.inert = covered.size > 0;
+    });
+    for (const target of [heroActions, form]) if (target) observer.observe(target);
   }
 </script>
 

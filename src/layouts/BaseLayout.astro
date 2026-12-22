@@ -8,6 +8,7 @@ import Footer from '../components/layout/Footer.astro';
 import WhatsAppFab from '../components/layout/WhatsAppFab.astro';
 import { site } from '../data/site';
 import { services } from '../data/services';
+import { specialties } from '../data/specialties';
 
 interface Props {
   title?: string;
@@ -37,7 +38,7 @@ const structuredData = {
       name: site.name,
       description: site.description,
       url: home,
-      logo: new URL('/logo.svg', Astro.site).href,
+      logo: new URL('/ed-brand.webp', Astro.site).href,
       image: shareImage,
       telephone: site.phone.international,
       email: site.emails[0],
@@ -56,7 +57,7 @@ const structuredData = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Servicios',
-        itemListElement: services.map((service) => ({
+        itemListElement: [...specialties, ...services].map((service) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
@@ -77,10 +78,11 @@ const structuredData = {
     <meta name="google-site-verification" content="TMXy4Id5dhP1x0wSU0LK8N8tp4au7xgXDt27D7GO4X8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#10263b" />
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />

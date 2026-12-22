@@ -1,39 +1,47 @@
 /*
  * Variables de diseño. Los colores y medidas se cambian acá.
  * Breakpoints usados en los componentes (las media queries no aceptan variables):
- *   1050px  header compacto
+ *   960px  header compacto (menú hamburguesa)
  *    900px  tablet
  *    760px  portada en una columna
  *    650px  celular
  */
 :root {
-  /* Marca */
-  --color-ink: #1f2022;
-  --color-red: #b31922;
-  --color-red-dark: #8d1118;
+  /* Marca: azul y naranja del logo */
+  --color-ink: #10263b;
+  --color-accent: #ff6900;
+  /* Fondo de botones con letra blanca: apenas más oscuro que el del logo. Contraste 3,4:1,
+     suficiente solo para texto grande (19px en negrita o más) */
+  --color-accent-button: #eb5e00;
+  --color-accent-button-hover: #d65500;
+  /* Naranja oscurecido: el de la marca no llega al contraste mínimo como texto sobre blanco */
+  --color-accent-text: #b84a00;
   --color-white: #fff;
 
   /* Texto */
-  --color-text-muted: #4a4b4e;
-  --color-label: #5c5d60;
+  --color-text-muted: #465665;
+  --color-label: #556676;
+  --color-error: #b3261e;
 
   /* Superficies */
-  --color-surface: #f7f7f5;
-  --color-surface-alt: #f2f2ef;
+  --color-surface: #f4f6f8;
+  --color-surface-alt: #eef2f5;
+  /* Azul más oscuro: pie de página */
+  --color-ink-deep: #081624;
+  --color-ink-raised: #1a344d;
 
   /* Líneas */
-  --color-line: #d9d9d7;
-  --color-line-strong: #cfcfcb;
-  --color-line-soft: #dededb;
-  --color-line-faint: #eeeeec;
-  --color-plan-border: #a9abad;
+  --color-line: #d5dde4;
+  --color-line-strong: #c3ced7;
+  --color-line-soft: #dce3e9;
+  --color-line-faint: #e9eef2;
+  --color-plan-border: #9dabb8;
+  --color-field-border: #7b8b9a;
 
-  /* Sobre rojo y sobre oscuro */
-  --color-on-red-label: #f1cccc;
-  --color-on-red-muted: #f2d7d8;
-  --color-white-hover: #f2e8e8;
-  --color-on-dark-muted: #d1d2d3;
-  --color-red-on-dark: #f17a81;
+  /* Sobre azul */
+  --color-on-dark-muted: #c9d4de;
+  --color-on-dark-line: #3a5169;
+  --color-accent-on-dark: #ff8a3d;
 
   /* WhatsApp */
   --color-whatsapp: #25d366;
@@ -45,6 +53,10 @@
   /* Láminas */
   --plan-shadow-offset: clamp(6px, 0.65vw, 9px);
   --plan-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-ink);
+
+  /* Contorno blanco para los logos (azul y negro) sobre fondo azul */
+  --logo-outline: drop-shadow(1px 0 0 var(--color-white)) drop-shadow(-1px 0 0 var(--color-white))
+    drop-shadow(0 1px 0 var(--color-white)) drop-shadow(0 -1px 0 var(--color-white));
 
   /* Animación */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

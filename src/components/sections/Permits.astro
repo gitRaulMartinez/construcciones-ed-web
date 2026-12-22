@@ -1,0 +1,75 @@
+---
+// Acompañamiento en trámites y trabajo con otros profesionales.
+import Button from '../ui/Button.astro';
+import PlanBackdrop from '../ui/PlanBackdrop.astro';
+import { permitsBackdrop } from '../../data/plans';
+import { waLink } from '../../data/site';
+---
+
+<section id="tramites" class="section permits on-dark">
+  <PlanBackdrop src={permitsBackdrop} side="right" />
+  <div class="wrap permits-grid">
+    <div class="permits-copy">
+      <h2>Te acompañamos en los <em>trámites</em> ante las autoridades.</h2>
+      <p>Te asesoramos y acompañamos durante la preparación de la documentación y la presentación ante el municipio y demás autoridades competentes, según tu proyecto.</p>
+      <Button href={waLink('Hola Esteban, quisiera consultar por un trámite.')}>Consultar por mi trámite</Button>
+    </div>
+    <div class="colleagues">
+      <h3>Trabajo conjunto con colegas</h3>
+      <p>Coordinamos con profesionales habilitados, ingenieros matriculados en COPAIPA y los colegios profesionales correspondientes para gestionar las certificaciones eléctricas y estructurales que sean necesarias.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .permits {
+    --section-pad: 96px;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .permits-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: center;
+  }
+  .permits h2 {
+    font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem);
+  }
+  .permits-copy > p {
+    margin: 24px 0 32px;
+    max-width: 38em;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-on-dark-muted);
+  }
+  /* Mismo formato que las tarjetas de servicios, solo con título y texto */
+  .colleagues {
+    margin: 0 var(--plan-shadow-offset) var(--plan-shadow-offset) 0;
+    padding: 30px 32px 32px;
+    background: var(--color-white);
+    color: var(--color-ink);
+    box-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-accent);
+  }
+  .colleagues h3 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+  }
+  .colleagues p {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 900px) {
+    .permits {
+      --section-pad: 72px;
+    }
+    .permits-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .colleagues {
+      max-width: 560px;
+    }
+  }
+</style>

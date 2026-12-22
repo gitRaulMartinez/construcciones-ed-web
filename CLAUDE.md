@@ -24,7 +24,7 @@ Landing page en Astro 7 (estática) para Construcciones ED, del Maestro Mayor de
 ## Convenciones
 
 - Datos del negocio siempre desde `src/data/site.ts`, nunca escritos a mano.
-- Colores y medidas desde variables de `tokens.css`, sin hex sueltos. Marca azul y naranja (la del logo): el naranja `--color-accent` va en fondos, líneas y texto sobre azul; como texto sobre fondo claro se usa `--color-accent-text`. Los botones llevan letra blanca de 19px en negrita o más sobre `--color-accent-button`. Las secciones azules llevan la clase `on-dark`.
+- Colores y medidas desde variables de `tokens.css`, sin hex sueltos. Marca azul y naranja (la del logo): el naranja `--color-accent` va en fondos, líneas y texto sobre azul; como texto sobre fondo claro se usa `--color-accent-text`. Los botones llevan letra blanca de 19px y peso 600 sobre `--color-accent-button`. Las secciones azules llevan la clase `on-dark`.
 - `scopedStyleStrategy: 'where'`: los selectores scoped mantienen su especificidad.
 - La raíz de un componente hijo recibe la clase de scope del padre: `.x > p` también alcanza al `<p>` raíz de Eyebrow. Usar `:not(.eyebrow)` o `:global()` a propósito.
 - Planos: se importan en `src/data/plans.ts` y se muestran con `<img>` (SVG) o `<Image>` de astro:assets (fotos). El logo y el QR están en `src/assets/brand/`; en `public/` quedan `favicon.png` y `apple-touch-icon.png` (el logo sobre blanco), `compartir.png` y `ed-brand.webp` (logo para Google).

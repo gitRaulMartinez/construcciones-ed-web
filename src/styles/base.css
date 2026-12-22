@@ -161,9 +161,10 @@ h2 em {
 .on-dark .button {
   --button-shadow: var(--color-white);
 }
-/* Letra blanca sobre naranja: no bajar de 19px en negrita (ver --color-accent-button) */
+/* Letra blanca sobre naranja: 19px y peso 600 a pedido; no achicar (ver --color-accent-button) */
 .button-accent {
   font-size: 1.1875rem;
+  font-weight: 600;
   color: var(--color-white);
   background: var(--color-accent-button);
 }

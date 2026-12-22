@@ -20,6 +20,11 @@ export const site = {
     titleShort: 'MMO',
     license: 'MP 647',
   },
+  /** Colegas con los que trabaja según el proyecto (no es un equipo fijo). Sin nombres ni fotos por ahora. */
+  colleagues: [
+    { count: 1, role: 'Ingeniero civil', icon: 'helmet' },
+    { count: 2, role: 'Maestros Mayores de Obras', icon: 'compass' },
+  ],
   location: {
     city: 'Orán',
     region: 'Salta',

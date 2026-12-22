@@ -1,9 +1,10 @@
 ---
 // Acompañamiento en trámites y trabajo con otros profesionales.
 import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
 import PlanBackdrop from '../ui/PlanBackdrop.astro';
 import { permitsBackdrop } from '../../data/plans';
-import { waLink } from '../../data/site';
+import { site, waLink } from '../../data/site';
 ---
 
 <section id="tramites" class="section permits on-dark">
@@ -15,7 +16,13 @@ import { waLink } from '../../data/site';
       <Button href={waLink('Hola Esteban, quisiera consultar por un trámite.')}>Consultar por mi trámite</Button>
     </div>
     <div class="colleagues">
-      <h3>Trabajo conjunto con colegas</h3>
+      <h3><Icon name="team" class="team-icon" />Trabajo conjunto con colegas</h3>
+      <p>Según lo que necesite tu proyecto, trabajo junto a:</p>
+      <ul>
+        {site.colleagues.map(({ count, role, icon }) => (
+          <li><Icon name={icon} class="role-icon" /><strong>{count}</strong> <span>{role}</span></li>
+        ))}
+      </ul>
       <p>Coordinamos con profesionales habilitados, ingenieros matriculados en COPAIPA y los colegios profesionales correspondientes para gestionar las certificaciones eléctricas y estructurales que sean necesarias.</p>
     </div>
   </div>
@@ -29,8 +36,8 @@ import { waLink } from '../../data/site';
   }
   .permits-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-    gap: clamp(40px, 7vw, 110px);
+    grid-template-columns: minmax(0, 1fr) min(540px, 46%);
+    gap: clamp(40px, 5vw, 80px);
     align-items: center;
   }
   .permits h2 {
@@ -52,6 +59,9 @@ import { waLink } from '../../data/site';
     box-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-accent);
   }
   .colleagues h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin: 0 0 12px;
     font-size: 1.25rem;
     letter-spacing: -0.025em;
@@ -61,6 +71,37 @@ import { waLink } from '../../data/site';
     line-height: 1.65;
     color: var(--color-text-muted);
   }
+  .colleagues ul {
+    margin: 18px 0 20px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line-strong);
+  }
+  .colleagues li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-line-strong);
+    font-weight: 600;
+  }
+  .colleagues :global(.icon) {
+    flex: none;
+    color: var(--color-accent-text);
+    stroke-width: 1.2;
+  }
+  .colleagues :global(.team-icon) {
+    font-size: 2rem;
+  }
+  .colleagues :global(.role-icon) {
+    font-size: 1.75rem;
+  }
+  .colleagues li strong {
+    min-width: 1ch;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-accent-text);
+  }
   @media (max-width: 900px) {
     .permits {
       --section-pad: 72px;
@@ -69,7 +110,7 @@ import { waLink } from '../../data/site';
       grid-template-columns: minmax(0, 1fr);
     }
     .colleagues {
-      max-width: 560px;
+      max-width: 640px;
     }
   }
 </style>

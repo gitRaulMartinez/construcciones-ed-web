@@ -1,88 +1,91 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import logo from '../../assets/brand/logo-ed.webp';
+import logo from '../../assets/brand/logo-amarillo-claro.webp';
 import { mailLink, site } from '../../data/site';
 ---
 
-<footer class="on-dark">
+<footer>
   <div class="wrap footer-inner">
     <a class="brand" href="#inicio">
-      <Image class="footer-logo" src={logo} alt="" width={208} height={147} />
-      <span><strong>{site.name}</strong><small>{site.professional.shortName} · {site.professional.license}</small></span>
+      <Image class="footer-logo" src={logo} alt="" width={88} height={60} densities={[1, 2, 3]} />
+      <span><strong>Construcciones <b>ED</b></strong><small>{site.tagline.toUpperCase()}</small></span>
     </a>
     <div class="footer-contact">
-      <span>{site.location.area}</span>
-      <a href={site.phone.href}>{site.phone.label}</a>
-      <a href={mailLink(site.emails[0])}>{site.emails[0]}</a>
+      <p>{site.location.area} · <a href={site.phone.href}>{site.phone.label}</a></p>
+      <p class="footer-emails">{site.emails.map((email) => <a href={mailLink(email)}>{email}</a>)}</p>
     </div>
-    <a class="back-top" href="#inicio">Volver arriba <Icon name="arrow-up" /></a>
+    <a class="back-top" href="#inicio">VOLVER ARRIBA <Icon name="arrow-up" /></a>
   </div>
 </footer>
 
 <style>
   footer {
-    padding: 28px 0;
-    background: var(--color-ink-deep);
-    border-top: 4px solid var(--color-accent);
+    padding: 34px 0;
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .footer-logo {
+    width: 88px;
+    height: 60px;
   }
   .footer-inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 32px;
+    gap: 25px;
+  }
+  .footer-inner p {
     font-size: 0.9375rem;
   }
-  /* Fondo transparente: el contorno blanco separa la E azul del fondo azul */
-  .footer-logo {
-    width: 104px;
-    height: auto;
-    filter: var(--logo-outline);
-  }
-  .brand small,
-  .footer-contact {
-    color: var(--color-on-dark-muted);
+  .footer-contact p {
+    margin: 0;
   }
   .footer-contact {
+    display: grid;
+    gap: 6px;
+  }
+  .footer-emails {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0 24px;
+    gap: 4px 16px;
   }
-  .footer-contact a,
+  .footer-emails a {
+    overflow-wrap: anywhere;
+  }
+  .footer-inner a:not(.brand):hover {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer-inner p,
+  .brand small {
+    color: var(--color-on-dark-muted);
+  }
+  .brand b {
+    color: var(--color-red-on-dark);
+  }
+  a:focus-visible {
+    outline-color: var(--color-white);
+  }
   .back-top {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    overflow-wrap: anywhere;
-  }
-  .back-top {
+    gap: 6px;
+    font-size: 0.8125rem;
+    letter-spacing: 1px;
     font-weight: 700;
   }
-  :is(.footer-contact a, .back-top):hover {
-    color: var(--color-white);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
 
-  /* Lugar para el botón flotante de WhatsApp */
-  @media (min-width: 651px) and (max-width: 1520px) {
-    .back-top {
-      margin-right: 48px;
-    }
-  }
   @media (max-width: 650px) {
     .footer-inner {
-      flex-direction: column;
       align-items: flex-start;
-      /* Lugar para el botón flotante de WhatsApp */
-      padding-bottom: 56px;
+      flex-direction: column;
+      gap: 15px;
+      padding-bottom: 50px;
     }
-    .footer-contact {
-      flex-direction: column;
-      align-items: flex-start;
+    .footer-inner p {
+      margin: 0;
     }
   }
 </style>

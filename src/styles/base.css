@@ -9,7 +9,7 @@
   /* El header queda fijo arriba: los enlaces internos no quedan tapados */
   scroll-padding-top: 94px;
 }
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   :root {
     scroll-padding-top: 72px;
   }
@@ -20,39 +20,23 @@
 body {
   margin: 0;
 }
-a {
-  color: inherit;
-  text-decoration: none;
-}
-:is(a, button, input, select, textarea):focus-visible {
-  outline: 3px solid var(--color-accent-text);
-  outline-offset: 4px;
-}
-::selection {
-  background: var(--color-accent);
-  color: var(--color-ink);
-}
 button,
 input,
 select,
 textarea {
   font: inherit;
+}
+a {
   color: inherit;
+  text-decoration: none;
 }
-
-/* Secciones sobre azul: foco y etiquetas en los tonos claros */
-.on-dark {
-  background: var(--color-ink);
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--color-red);
   color: var(--color-white);
-}
-.on-dark :is(a, button):focus-visible {
-  outline-color: var(--color-white);
-}
-.on-dark :is(h1, h2) em {
-  color: var(--color-accent);
-}
-.on-dark .eyebrow {
-  color: var(--color-on-dark-muted);
 }
 
 /* Contenedor */
@@ -89,6 +73,9 @@ textarea {
   letter-spacing: -0.9px;
   display: block;
 }
+.brand b {
+  color: var(--color-red);
+}
 .brand small {
   display: block;
   font-size: 0.75rem;
@@ -113,7 +100,7 @@ textarea {
   display: block;
   width: 26px;
   height: 2px;
-  background: var(--color-accent);
+  background: var(--color-red);
 }
 h1,
 h2 {
@@ -121,12 +108,14 @@ h2 {
   letter-spacing: -0.04em;
   line-height: 1.1;
   margin: 0;
-  text-wrap: balance;
 }
 h1 em,
 h2 em {
   font-style: normal;
-  color: var(--color-accent-text);
+  color: var(--color-red);
+}
+.red {
+  color: var(--color-red);
 }
 
 /* Íconos */
@@ -149,27 +138,28 @@ h2 em {
   font-weight: 700;
   border: 0;
   cursor: pointer;
-  touch-action: manipulation;
   transition: background-color 0.18s ease, box-shadow 0.2s ease;
 }
 .button:is(:hover, :focus-visible) {
-  box-shadow: 0 4px 0 var(--button-shadow, var(--color-ink));
+  box-shadow: 0 4px 0 var(--color-ink);
 }
 .button:active {
-  box-shadow: 0 1px 0 var(--button-shadow, var(--color-ink));
+  box-shadow: 0 1px 0 var(--color-ink);
 }
-.on-dark .button {
-  --button-shadow: var(--color-white);
-}
-/* Letra blanca sobre naranja: 19px y peso 600 a pedido; no achicar (ver --color-accent-button) */
-.button-accent {
-  font-size: 1.1875rem;
-  font-weight: 600;
+.button-red {
   color: var(--color-white);
-  background: var(--color-accent-button);
+  background: var(--color-red);
 }
-.button-accent:is(:hover, :active) {
-  background: var(--color-accent-button-hover);
+.button-red:is(:hover, :active) {
+  background: var(--color-red-dark);
+}
+.button-white {
+  background: var(--color-white);
+  color: var(--color-ink);
+  flex-shrink: 0;
+}
+.button-white:is(:hover, :active) {
+  background: var(--color-white-hover);
 }
 .button .icon,
 .text-link .icon {
@@ -184,7 +174,7 @@ h2 em {
   min-height: 48px;
 }
 .text-link:hover {
-  color: var(--color-accent-text);
+  color: var(--color-red);
 }
 
 /* Secciones */
@@ -193,7 +183,8 @@ h2 em {
   --section-pad: 130px;
   padding: var(--section-pad) 0;
 }
-.section h2 {
+.section h2,
+.contact h2 {
   /* Tamaños fijos por tipo de pantalla: no se achican con el ancho */
   font-size: 56px;
 }
@@ -224,12 +215,14 @@ h2 em {
 }
 
 @media (max-width: 1248px) {
-  .section h2 {
+  .section h2,
+  .contact h2 {
     font-size: 48px;
   }
 }
 @media (max-width: 900px) {
-  .section h2 {
+  .section h2,
+  .contact h2 {
     font-size: 42px;
   }
   .wrap {
@@ -249,7 +242,8 @@ h2 em {
   .section {
     --section-pad: 75px;
   }
-  .section h2 {
+  .section h2,
+  .contact h2 {
     font-size: 36px;
   }
   .section-lead {
@@ -265,7 +259,7 @@ h2 em {
 }
 
 /* Dibujos de plano por capas (SVG de tools/plano-a-svg.py sin --simple, en línea).
-   Las capas toman los colores de la marca; el naranja marca lo que se construye. */
+   Las capas toman los colores de la marca; el rojo marca lo que se construye. */
 .plan-drawing path {
   fill: none;
   stroke: var(--color-ink);
@@ -284,7 +278,7 @@ h2 em {
   stroke-width: 0.5px;
 }
 .plan-drawing .l-accent path {
-  stroke: var(--color-accent);
+  stroke: var(--color-red);
   stroke-width: 0.9px;
 }
 .plan-drawing .l-fill path {
@@ -296,6 +290,6 @@ h2 em {
   stroke: none;
 }
 .plan-drawing .l-accent-fill path {
-  fill: var(--color-accent);
+  fill: var(--color-red);
   stroke: none;
 }

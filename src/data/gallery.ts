@@ -15,7 +15,7 @@ export interface GalleryImage {
   alt: string;
 }
 
-/** Carrusel de la portada, en este orden: maquetas y casas intercaladas. */
+/** Carrusel junto al formulario de contacto, en este orden: maquetas y casas intercaladas. */
 export const gallery: GalleryImage[] = [
   { src: maquetaVivienda, title: 'Maqueta de vivienda contemporánea', alt: 'Maqueta de una casa blanca de dos plantas sobre una mesa de trabajo' },
   { src: contemporanea, title: 'Arquitectura contemporánea', alt: 'Casa de dos plantas con frente de piedra clara, madera y grandes ventanales' },

@@ -1,20 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import Specialties from '../components/sections/Specialties.astro';
 import Services from '../components/sections/Services.astro';
-import Permits from '../components/sections/Permits.astro';
 import Work from '../components/sections/Work.astro';
 import Professional from '../components/sections/Professional.astro';
+import Colleagues from '../components/sections/Colleagues.astro';
+import ContactForm from '../components/sections/ContactForm.astro';
 import Contact from '../components/sections/Contact.astro';
-import Closing from '../components/sections/Closing.astro';
 ---
 
 <BaseLayout>
+  <Specialties />
   <Hero />
   <Services />
-  <Permits />
   <Work />
   <Professional />
+  <Colleagues />
+  <ContactForm />
   <Contact />
-  <Closing />
 </BaseLayout>

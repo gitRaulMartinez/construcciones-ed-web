@@ -1,5 +1,5 @@
 ---
-// Carrusel de la portada: llena su contenedor y las imágenes se funden solas cada 3 s.
+// Carrusel de imágenes (va junto al formulario de contacto): llena su contenedor y las imágenes se funden solas cada 3 s.
 // Los cuadros de la derecha indican cuántas hay y cuál se ve; al tocarlos se elige una.
 // Se detiene con el mouse encima, con el foco adentro y con prefers-reduced-motion.
 // Sin JS queda la primera imagen, sin cuadros.
@@ -25,8 +25,7 @@ const { images, label, note, sizes } = Astro.props;
         alt={image.alt}
         widths={[400, 800, 1200, image.src.width].filter((width, i, all) => width <= image.src.width && all.indexOf(width) === i)}
         sizes={sizes}
-        loading={i === 0 ? 'eager' : 'lazy'}
-        fetchpriority={i === 0 ? 'high' : 'low'}
+        loading="lazy"
       />
       <figcaption><strong>{image.title}</strong><span>{note}</span></figcaption>
     </figure>
@@ -101,7 +100,7 @@ const { images, label, note, sizes } = Astro.props;
     position: relative;
     height: 100%;
     overflow: hidden;
-    background: var(--color-ink-raised);
+    background: var(--color-ink);
   }
   .slide {
     position: absolute;
@@ -136,6 +135,7 @@ const { images, label, note, sizes } = Astro.props;
     bottom: 28px;
     display: grid;
     gap: 4px;
+    color: var(--color-white);
   }
   figcaption strong {
     font-size: 1.25rem;
@@ -174,12 +174,16 @@ const { images, label, note, sizes } = Astro.props;
     border: 2px solid var(--color-white);
     transition: background-color 0.3s ease, border-color 0.3s ease;
   }
+  button:focus-visible {
+    outline-color: var(--color-white);
+    outline-offset: -2px;
+  }
   button:hover::before {
     background: var(--color-white);
   }
   button[aria-current]::before {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    background: var(--color-red);
+    border-color: var(--color-red);
   }
 
   @media (max-width: 650px) {

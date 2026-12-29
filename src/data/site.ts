@@ -20,10 +20,13 @@ export const site = {
     titleShort: 'MMO',
     license: 'MP 647',
   },
-  /** Colegas con los que trabaja según el proyecto (no es un equipo fijo). Sin nombres ni fotos por ahora. */
+  /** Especialidades que se destacan en la cinta de arriba de la portada (pedido del cliente). */
+  specialties: ['Arquitectura', 'Estructura', 'Instalación eléctrica'],
+  /** Colegas con los que trabaja según el proyecto (no es un equipo fijo). */
   colleagues: [
-    { count: 1, role: 'Ingeniero civil', icon: 'helmet' },
-    { count: 2, role: 'Maestros Mayores de Obras', icon: 'compass' },
+    { title: 'Esteban Daniel Yazlle', detail: 'Ingeniero civil', icon: 'helmet' },
+    { title: 'Lucía Abdenur Dagum', detail: 'Arquitecta', icon: 'house' },
+    { title: 'Juan Andrade', detail: 'Maestro Mayor de Obras', icon: 'compass' },
   ],
   location: {
     city: 'Orán',
@@ -37,7 +40,7 @@ export const site = {
     href: 'tel:+5493878778684',
     international: '+54 9 387 877-8684',
   },
-  /** Contacto secundario (el principal es WhatsApp). La página muestra el primero. */
+  /** Contacto secundario (el principal es WhatsApp). */
   emails: ['estebanduran.pin@gmail.com', 'estebanezduran@gmail.com'],
 } as const;
 

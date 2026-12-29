@@ -1,0 +1,353 @@
+---
+// Equipo y forma de trabajar: tarjetas (data/team.ts), pasos (data/steps.ts) y, de fondo,
+// el corte y la planta de un proyecto real, que se dibujan al aparecer (data-draw). Las tarjetas sin foto muestran
+// las iniciales y el ícono de la profesión sobre papel cuadriculado.
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import { steps } from '../../data/steps';
+import { showLicenses, team } from '../../data/team';
+import Corte from '../../assets/plans/trabajo-corte.svg';
+import Planta from '../../assets/plans/trabajo-planta.svg';
+---
+
+<section id="equipo" class="section team">
+  <div class="team-plan team-plan-corte" data-draw aria-hidden="true"><Corte class="plan-drawing" /></div>
+  <div class="team-plan team-plan-planta" data-draw aria-hidden="true"><Planta class="plan-drawing" /></div>
+  <div class="wrap">
+    <SectionHead eyebrow="NUESTRO EQUIPO">
+      Un equipo de trabajo.<br /><em>Soluciones a tu medida.</em>
+    </SectionHead>
+
+    <ul class="team-list">
+      {team.map(({ name, role, icon, initials, photo, photoPosition, license }) => (
+        <li class="team-card">
+          <div class="team-portrait">
+            {photo ? (
+              <Image
+                src={photo}
+                alt={`${name}, ${role}`}
+                widths={[320, 480, 720, 960]}
+                sizes="(max-width: 650px) 50vw, (max-width: 1080px) 45vw, 310px"
+                style={`object-position: ${photoPosition ?? '50% 0'}`}
+              />
+            ) : (
+              <div class="team-initials" aria-hidden="true">
+                <Icon name={icon} />
+                <span>{initials}</span>
+              </div>
+            )}
+          </div>
+          <div class="team-data">
+            <h3>{name}</h3>
+            <p><Icon name={icon} />{role}</p>
+            {showLicenses && <p class="team-license">{license}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div id="trabajo" class="team-steps">
+      <h3>Cómo trabajamos</h3>
+      <ol>
+        {steps.map((step) => <li><strong>{step.title}</strong><span>{step.text}</span></li>)}
+      </ol>
+    </div>
+
+    <div class="team-note">
+      <p>Coordinamos con profesionales habilitados, ingenieros matriculados en COPAIPA y los colegios profesionales correspondientes para gestionar las certificaciones eléctricas y estructurales que sean necesarias.</p>
+      <Button>Contanos tu proyecto</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team {
+    --section-pad: 110px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  /* Planos de fondo: el corte arriba a la derecha y la planta detrás de los pasos */
+  .team-plan {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .team-plan :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .team-plan :global(.plan-drawing path) {
+    stroke: var(--color-white);
+  }
+  .team-plan :global(.plan-drawing :is(.l-fill, .l-fill-soft) path) {
+    fill: var(--color-white);
+    stroke: none;
+  }
+  .team-plan :global(.plan-drawing .l-accent path) {
+    stroke: var(--color-red-on-dark);
+  }
+  .team-plan :global(.plan-drawing .l-accent-fill path) {
+    fill: var(--color-red-on-dark);
+    stroke: none;
+  }
+  .team-plan-corte {
+    /* A la derecha del título, apoyado justo arriba de las tarjetas */
+    top: 84px;
+    right: -50px;
+    width: min(70%, 1120px);
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--fade-from, 22%), black var(--fade-to, 46%));
+    mask-image: linear-gradient(90deg, transparent var(--fade-from, 22%), black var(--fade-to, 46%));
+  }
+  .team-plan-planta {
+    bottom: -40px;
+    left: -60px;
+    width: 1500px;
+    opacity: 0.11;
+    -webkit-mask-image: linear-gradient(90deg, black 45%, transparent);
+    mask-image: linear-gradient(90deg, black 45%, transparent);
+  }
+  .team :global(.eyebrow) {
+    color: var(--color-on-dark-muted);
+  }
+  .team h2 em,
+  .team :global(h2 em) {
+    color: var(--color-red-on-dark);
+  }
+
+  .team-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    margin: 0;
+    padding: 0 var(--plan-shadow-offset) var(--plan-shadow-offset) 0;
+    list-style: none;
+  }
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    color: var(--color-ink);
+    box-shadow: var(--plan-shadow-offset) var(--plan-shadow-offset) 0 var(--color-red);
+  }
+  .team-portrait {
+    aspect-ratio: 4 / 5;
+    margin: 10px 10px 0;
+    overflow: hidden;
+    background: var(--color-surface-alt);
+  }
+  /* En blanco y negro: las fotos combinan entre sí y con la marca */
+  .team-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.04);
+  }
+  /* Sin foto: papel cuadriculado, ícono de la profesión e iniciales */
+  .team-initials {
+    --grid-line: color-mix(in srgb, var(--color-plan-border) 32%, transparent);
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .team-initials :global(.icon) {
+    font-size: clamp(88px, 11vw, 150px);
+    color: var(--color-red);
+    stroke-width: 0.45;
+  }
+  .team-initials span {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  .team-data {
+    padding: 20px 20px 24px;
+  }
+  h3 {
+    margin: 0 0 10px;
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .team-data p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+  .team-data p :global(.icon) {
+    font-size: 1.25rem;
+    color: var(--color-red);
+    stroke-width: 1.2;
+  }
+  .team-data .team-license {
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  /* Pasos de trabajo, alineados con las tarjetas */
+  .team-steps {
+    margin-top: 72px;
+  }
+  .team-steps h3 {
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+  }
+  .team-steps ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 30px;
+    margin: 0;
+    padding: 0 var(--plan-shadow-offset) 0 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .team-steps li {
+    counter-increment: step;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--color-white) 35%, transparent);
+  }
+  .team-steps strong {
+    display: flex;
+    gap: 10px;
+    font-size: 1.0625rem;
+  }
+  .team-steps strong::before {
+    content: counter(step, decimal-leading-zero);
+    color: var(--color-red-on-dark);
+    font-variant-numeric: tabular-nums;
+  }
+  .team-steps li span {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-on-dark-muted);
+  }
+
+  .team-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px 60px;
+    margin-top: 56px;
+  }
+  .team-note p {
+    max-width: 46em;
+    margin: 0;
+    line-height: 1.7;
+    color: var(--color-on-dark-muted);
+  }
+  .team-note :global(.button) {
+    flex-shrink: 0;
+  }
+  .team :global(a:focus-visible) {
+    outline-color: var(--color-white);
+  }
+  .team-note :global(.button:is(:hover, :focus-visible)) {
+    box-shadow: 0 4px 0 var(--color-white);
+  }
+
+  /* El corte se desvanece antes de llegar al título */
+  @media (max-width: 1248px) {
+    .team-plan-corte {
+      --fade-from: 36%;
+      --fade-to: 58%;
+    }
+  }
+  @media (max-width: 1080px) {
+    .team-plan-corte {
+      top: 110px;
+      width: 66%;
+    }
+    .team-list,
+    .team-steps ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .team-portrait {
+      aspect-ratio: 1;
+    }
+  }
+  @media (max-width: 900px) {
+    .team {
+      --section-pad: 80px;
+    }
+    .team-note {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 44px;
+    }
+  }
+  /* Celular: siguen de a dos, para ver al equipo junto */
+  @media (max-width: 650px) {
+    /* Lugar para el corte arriba del título */
+    .team {
+      padding-top: 160px;
+    }
+    .team-list {
+      gap: 20px 18px;
+    }
+    .team-steps {
+      margin-top: 52px;
+    }
+    .team-steps ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .team-plan-corte {
+      --fade-from: 0%;
+      --fade-to: 35%;
+      top: 24px;
+      right: -40px;
+      width: 480px;
+    }
+    .team-plan-planta {
+      left: -120px;
+      width: 1100px;
+    }
+    .team-portrait {
+      aspect-ratio: 4 / 5;
+      margin: 6px 6px 0;
+    }
+    .team-data {
+      padding: 14px 12px 18px;
+    }
+    h3 {
+      font-size: 1rem;
+    }
+    .team-data p {
+      font-size: 0.875rem;
+    }
+    .team-data p :global(.icon) {
+      display: none;
+    }
+    .team-initials span {
+      left: 12px;
+      bottom: 10px;
+      font-size: 1.75rem;
+    }
+  }
+</style>

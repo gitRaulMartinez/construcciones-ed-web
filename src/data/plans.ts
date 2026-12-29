@@ -15,21 +15,6 @@ export const heroDrawing = {
 };
 
 /**
- * Dibujos de "Nuestra forma de trabajar": corte y planta del mismo proyecto real,
- * por capas (como la fachada de la portada) para que se dibujen al aparecer.
- * La planta está girada para quedar alineada debajo del corte.
- * Los SVG están en src/assets/plans/trabajo-corte.svg y trabajo-planta.svg.
- */
-export const workDrawings = {
-  corte: {
-    alt: 'Corte longitudinal de una vivienda: planta baja con muro de ladrillo visto y planta alta con los muros nuevos en rojo, bajo techos inclinados',
-  },
-  planta: {
-    alt: 'Planta baja de la misma vivienda: dormitorios, cocina, living, escalera y cochera para dos autos',
-  },
-};
-
-/**
  * Imagen de cada servicio: recorte de un plano real (SVG sacado con
  * `tools/plano-a-svg.py ... --simple`, con los colores de la marca adentro)
  * o una foto de obra (ImageMetadata, se optimiza con astro:assets).
@@ -76,9 +61,6 @@ export const servicePlans = {
 
 /** Fondo de la portada, a la izquierda: una planta real en tinta muy suave. */
 export const heroBackdrop = relevamiento;
-
-/** Fondo de "Nuestra forma de trabajar", a la izquierda, igual que la portada. */
-export const workBackdrop = relevamiento;
 
 /** Fondo de Contacto: una planta real, usada como máscara en blanco. */
 export const contactDrawing = relevamiento;

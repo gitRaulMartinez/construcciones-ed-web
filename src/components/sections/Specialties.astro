@@ -2,13 +2,11 @@
 import { site } from '../../data/site';
 import { services } from '../../data/services';
 
-// Cinta entre el header y la portada: quién es, sus especialidades y tres servicios,
+// Cinta entre el header y la portada: el equipo, sus especialidades y tres servicios,
 // corriendo de izquierda a derecha.
-const { titleShort, shortName, license } = site.professional;
-const initials = `${titleShort.split('').join('.')}.`; // MMO -> M.M.O.
 const featured = ['Planos municipales', 'Regularización de obras', 'Relevamientos'];
 const items = [
-  `${initials} ${shortName} · ${license}`,
+  'Equipo de profesionales',
   ...site.specialties,
   ...services.filter((service) => featured.includes(service.title)).map((service) => service.title),
 ];
@@ -73,7 +71,7 @@ const copies = [0, 1];
     transform: rotate(45deg);
     flex-shrink: 0;
   }
-  /* El nombre del profesional va en el rojo de la marca */
+  /* El equipo va en el rojo de la marca */
   li:first-child {
     color: var(--color-red-on-dark);
   }

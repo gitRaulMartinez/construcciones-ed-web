@@ -6,8 +6,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const settle: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const revealSelector = [
   '.section h2, .contact h2',
-  '.section-head > p, .section-lead, .work-copy > p:not(.eyebrow), .professional-copy > p:not(.eyebrow), .colleagues-copy > p:not(.eyebrow), .contact-inner p:not(.eyebrow)',
-  '.work-copy .text-link, .contact .button',
+  '.section-head > p, .section-lead, .team-note > p, .contact-inner p:not(.eyebrow)',
+  '.contact .button',
 ].join(', ');
 
 if (typeof Element.prototype.animate === 'function' && 'IntersectionObserver' in window) {
@@ -35,7 +35,7 @@ if (typeof Element.prototype.animate === 'function' && 'IntersectionObserver' in
   }, { threshold: 0.15 });
 
   const targets = document.querySelectorAll<HTMLElement>(
-    `${revealSelector}, .services .card, .professional-sheet, .credentials`,
+    `${revealSelector}, .services .card, .team-card, .team-steps li`,
   );
   if (!reducedMotion.matches) {
     for (const drawing of document.querySelectorAll<HTMLElement>('[data-draw]')) {

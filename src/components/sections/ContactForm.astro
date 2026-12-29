@@ -131,7 +131,7 @@ const waBase = waLink('').split('?')[0];
       const lines = fields
         .filter((field) => field.value.trim())
         .map((field) => `${field.dataset.label}: ${field.value.trim()}`);
-      const text = ['Hola Esteban, quisiera consultar por un proyecto.', ...lines].join('\n');
+      const text = ['Hola, quisiera consultar por un proyecto.', ...lines].join('\n');
       const url = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
       if (status) status.textContent = 'Revisá tu consulta en WhatsApp y presioná Enviar.';
       const opened = window.open(url, '_blank');

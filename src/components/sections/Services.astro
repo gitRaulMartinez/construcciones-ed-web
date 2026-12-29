@@ -1,9 +1,10 @@
 ---
-// Servicios en tarjetas (3 x 2), cada una con su plano o foto arriba.
+// Las tres especialidades y, debajo, los servicios en tarjetas (3 x 2), cada una con su plano o foto arriba.
 // Las tarjetas comparten los bordes, como las viñetas de una lámina.
 import Icon from '../ui/Icon.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import ServiceVisual from '../ui/ServiceVisual.astro';
+import { specialties } from '../../data/specialties';
 import { services } from '../../data/services';
 import { servicePlans } from '../../data/plans';
 import { waLink } from '../../data/site';
@@ -11,17 +12,27 @@ import { waLink } from '../../data/site';
 
 <section id="servicios" class="section services">
   <div class="wrap">
-    <SectionHead eyebrow="LO QUE HACEMOS">
-      Servicios que <em>realizamos.</em>
+    <SectionHead eyebrow="NUESTROS SERVICIOS">
+      Planos y documentación <em>técnica.</em>
       <Fragment slot="lead">¿Tenés una propiedad y necesitás poner al día sus planos?</Fragment>
     </SectionHead>
 
+    <div class="specialties">
+      {specialties.map((specialty) => (
+        <article>
+          <h3>{specialty.title}</h3>
+          <p>{specialty.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <h3 class="cards-title">Servicios que realizamos</h3>
     <div class="cards">
       {services.map((service) => (
         <article class="card">
           <ServiceVisual class="card-visual" plan={servicePlans[service.plan]} sizes="(max-width: 650px) 100vw, (max-width: 1050px) 50vw, 33vw" />
           <div class="card-body">
-            <h3>{service.title}</h3>
+            <h4>{service.title}</h4>
             <p>{service.description}</p>
             <ul>{service.includes.map((item) => <li>{item}</li>)}</ul>
           </div>
@@ -39,6 +50,20 @@ import { waLink } from '../../data/site';
 </section>
 
 <style>
+  .specialties {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .specialties article {
+    border-top: 4px solid var(--color-red);
+    padding-top: 22px;
+  }
+  .specialties p {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
   .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -67,10 +92,15 @@ import { waLink } from '../../data/site';
     flex: 1;
     padding: 24px 26px 20px;
   }
-  h3 {
+  h3,
+  h4 {
     font-size: 1.25rem;
     letter-spacing: -0.025em;
     margin: 0 0 10px;
+  }
+  .cards-title {
+    margin: 80px 0 28px;
+    font-size: 1.75rem;
   }
   .card-body p {
     margin: 0 0 18px;
@@ -120,6 +150,16 @@ import { waLink } from '../../data/site';
     outline-color: var(--color-ink);
   }
 
+  @media (max-width: 900px) {
+    .specialties {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .cards-title {
+      margin-top: 56px;
+      font-size: 1.5rem;
+    }
+  }
   @media (max-width: 1050px) {
     .cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));

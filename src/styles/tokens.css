@@ -16,6 +16,7 @@
   /* Texto */
   --color-text-muted: #4a4b4e;
   --color-label: #5c5d60;
+  --color-error: var(--color-red);
 
   /* Superficies */
   --color-surface: #f7f7f5;
@@ -27,6 +28,7 @@
   --color-line-soft: #dededb;
   --color-line-faint: #eeeeec;
   --color-plan-border: #a9abad;
+  --color-field-border: #85878a;
 
   /* Sobre rojo y sobre oscuro */
   --color-on-red-label: #f1cccc;

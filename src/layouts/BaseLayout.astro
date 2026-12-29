@@ -37,7 +37,7 @@ const structuredData = {
       name: site.name,
       description: site.description,
       url: home,
-      logo: new URL('/logo.svg', Astro.site).href,
+      logo: new URL('/logo.png', Astro.site).href,
       image: shareImage,
       telephone: site.phone.international,
       email: site.emails[0],
@@ -80,7 +80,8 @@ const structuredData = {
     <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />

@@ -1,12 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
+import logo from '../../assets/brand/logo-amarillo-claro.webp';
 import { mailLink, site } from '../../data/site';
 ---
 
 <footer>
   <div class="wrap footer-inner">
     <a class="brand" href="#inicio">
-      <img src="/logo-footer.svg" alt="" width="48" height="48" />
+      <Image class="footer-logo" src={logo} alt="" width={88} height={60} densities={[1, 2, 3]} />
       <span><strong>Construcciones <b>ED</b></strong><small>{site.tagline.toUpperCase()}</small></span>
     </a>
     <div class="footer-contact">
@@ -22,6 +24,10 @@ import { mailLink, site } from '../../data/site';
     padding: 34px 0;
     background: var(--color-ink);
     color: var(--color-white);
+  }
+  .footer-logo {
+    width: 88px;
+    height: 60px;
   }
   .footer-inner {
     display: flex;

@@ -22,6 +22,12 @@ export const site = {
   },
   /** Especialidades que se destacan en la cinta de arriba de la portada (pedido del cliente). */
   specialties: ['Arquitectura', 'Estructura', 'Instalación eléctrica'],
+  /** Colegas con los que trabaja según el proyecto (no es un equipo fijo). */
+  colleagues: [
+    { title: 'Esteban Daniel Yazlle', detail: 'Ingeniero civil', icon: 'helmet' },
+    { title: 'Lucía Abdenur Dagum', detail: 'Arquitecta', icon: 'house' },
+    { title: 'Juan Andrade', detail: 'Maestro Mayor de Obras', icon: 'compass' },
+  ],
   location: {
     city: 'Orán',
     region: 'Salta',

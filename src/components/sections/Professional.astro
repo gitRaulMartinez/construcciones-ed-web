@@ -5,7 +5,7 @@ import NorthSymbol from '../ui/NorthSymbol.astro';
 import SideCota from '../ui/SideCota.astro';
 import { Image } from 'astro:assets';
 import { site } from '../../data/site';
-import oldLogo from '../../assets/brand/logo-anterior.webp';
+import logo from '../../assets/brand/logo-amarillo.webp';
 
 const { professional, location } = site;
 ---
@@ -35,11 +35,10 @@ const { professional, location } = site;
       <div class="credentials">
         <div><small>PROFESIONAL</small><strong>{professional.shortName}</strong><span>{professional.title}</span></div>
         <div><small>MATRÍCULA</small><strong>{professional.license}</strong><span>{location.label}</span></div>
-        <!-- Logo con el que firmaba sus trabajos antes de Construcciones ED -->
         <Image
-          class="old-brand"
-          src={oldLogo}
-          alt={`Logo anterior de ${professional.shortName}`}
+          class="credentials-logo"
+          src={logo}
+          alt={`Logo de ${site.name}`}
           widths={[220, 450, 900]}
           sizes="(max-width: 490px) calc(100vw - 40px), 110px"
         />
@@ -170,8 +169,8 @@ const { professional, location } = site;
       max-width: 720px;
     }
   }
-  /* Logo anterior al final de la fila de credenciales */
-  .old-brand {
+  /* Logo al final de la fila de credenciales */
+  .credentials-logo {
     width: 110px;
     height: auto;
     margin-left: auto;
@@ -202,7 +201,7 @@ const { professional, location } = site;
     }
   }
   @media (max-width: 650px) {
-    .old-brand {
+    .credentials-logo {
       width: 88px;
     }
     .professional-grid {
@@ -239,7 +238,7 @@ const { professional, location } = site;
   }
   /* 490px o menos: el logo pasa abajo, centrado y a todo el ancho */
   @media (max-width: 490px) {
-    .old-brand {
+    .credentials-logo {
       flex-basis: 100%;
       width: 100%;
       max-width: 100%;
